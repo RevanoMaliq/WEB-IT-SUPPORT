@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import 'trix/dist/trix.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+@source '../../app/Support/**/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --color-navy-50: #f1f4fa;
+    --color-navy-100: #dfe6f3;
+    --color-navy-200: #bccbe6;
+    --color-navy-300: #8ea6d3;
+    --color-navy-400: #5b78b4;
+    --color-navy-500: #3a5592;
+    --color-navy-600: #2a4176;
+    --color-navy-700: #20335f;
+    --color-navy-800: #172648;
+    --color-navy-900: #0f1b35;
+    --color-navy-950: #0a1226;
+    --color-royal-50: #eef2ff;
+    --color-royal-100: #e0e7ff;
+    --color-royal-200: #c3cffd;
+    --color-royal-300: #9fb1fb;
+    --color-royal-400: #7a8ff6;
+    --color-royal-500: #5a6ff0;
+    --color-royal-600: #4553e3;
+    --color-royal-700: #3842c8;
+    --color-royal-800: #2f38a2;
+    --color-royal-900: #2b3580;
+}
+
+[x-cloak] { display: none !important; }
+
+@layer components {
+    .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-400 focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+    .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+    .btn-primary { @apply bg-royal-600 text-white shadow-sm hover:bg-royal-700; }
+    .btn-navy { @apply bg-navy-800 text-white shadow-sm hover:bg-navy-900; }
+    .btn-secondary { @apply bg-white text-navy-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50; }
+    .btn-ghost { @apply text-navy-600 hover:bg-navy-50; }
+    .btn-danger { @apply bg-white text-red-600 ring-1 ring-inset ring-red-200 hover:bg-red-50; }
+    .btn-success { @apply bg-emerald-600 text-white hover:bg-emerald-700; }
+    .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-gray-200/70; }
+    .card-header { @apply flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 sm:px-5; }
+    .card-title { @apply text-sm font-semibold text-navy-800; }
+    .card-body { @apply p-4 sm:p-5; }
+    .form-label { @apply mb-1 block text-sm font-medium text-gray-700; }
+    .form-input { @apply block w-full rounded-lg border-0 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-royal-500; }
+    .form-input-error { @apply ring-red-400 focus:ring-red-500; }
+    .form-hint { @apply mt-1 text-xs text-gray-500; }
+    .form-error { @apply mt-1 text-xs text-red-600; }
+    .table-wrap { @apply overflow-x-auto; }
+    .table { @apply min-w-full divide-y divide-gray-200 text-sm; }
+    .table thead th { @apply bg-gray-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 whitespace-nowrap; }
+    .table tbody td { @apply px-3 py-2.5 align-top text-gray-700; }
+    .table tbody tr { @apply hover:bg-royal-50/40; }
+    .table tbody { @apply divide-y divide-gray-100 bg-white; }
+    .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+    .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-navy-100 transition hover:bg-white/10 hover:text-white; }
+    .nav-link.active { @apply bg-royal-600 text-white shadow-sm; }
+    .tab { @apply whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-navy-700; }
+    .tab.active { @apply border-royal-600 text-royal-700; }
+    .dl-row { @apply grid grid-cols-3 gap-2 py-2 text-sm; }
+    .dl-row dt { @apply text-gray-500; }
+    .dl-row dd { @apply col-span-2 text-gray-900 break-words; }
+}
+
+/* Konten rich text (KB & dokumen jaringan) */
+.prose-content { @apply text-sm leading-relaxed text-gray-800; }
+.prose-content h1 { @apply mt-5 mb-2 text-xl font-bold text-navy-800; }
+.prose-content h2 { @apply mt-5 mb-2 text-lg font-semibold text-navy-800; }
+.prose-content h3 { @apply mt-4 mb-2 text-base font-semibold text-navy-800; }
+.prose-content p, .prose-content div { @apply mb-2; }
+.prose-content ul { @apply mb-3 list-disc pl-6; }
+.prose-content ol { @apply mb-3 list-decimal pl-6; }
+.prose-content li { @apply mb-1; }
+.prose-content a { @apply text-royal-600 underline; }
+.prose-content pre { @apply my-3 overflow-x-auto rounded-lg bg-navy-950 p-3 font-mono text-xs text-navy-50; }
+.prose-content code { @apply rounded bg-gray-100 px-1 font-mono text-xs text-navy-800; }
+.prose-content pre code { @apply bg-transparent p-0 text-navy-50; }
+.prose-content blockquote { @apply my-3 border-l-4 border-royal-300 bg-royal-50 px-4 py-2 text-gray-700; }
+.prose-content img { @apply my-2 h-auto max-w-full rounded-lg ring-1 ring-gray-200; }
+.prose-content figure { @apply my-3; }
+.prose-content figcaption { @apply mt-1 text-center text-xs text-gray-500; }
+.prose-content table { @apply my-3 w-full border-collapse text-sm; }
+.prose-content th, .prose-content td { @apply border border-gray-200 px-2 py-1; }
+
+/* Editor Trix */
+trix-toolbar .trix-button-group { @apply mb-2 rounded-lg border-gray-300 bg-white; }
+trix-toolbar .trix-button--icon-attach { display: inline-block; }
+trix-editor { @apply min-h-[280px] rounded-lg border-0 bg-white px-3 py-2 text-sm shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-royal-500 focus:outline-none; }
+trix-editor h1 { @apply text-lg font-semibold; }
+trix-editor pre { @apply rounded bg-gray-100 p-2 font-mono text-xs; }
+trix-editor ul { @apply list-disc pl-6; }
+trix-editor ol { @apply list-decimal pl-6; }
+
+@media print {
+    .no-print { display: none !important; }
+}
