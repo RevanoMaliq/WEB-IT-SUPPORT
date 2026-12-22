@@ -15,7 +15,7 @@
             <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-royal-600 text-sm font-bold text-white">IT</div>
             <div class="leading-tight">
                 <div class="text-sm font-semibold text-white">Smile IT Center</div>
-                <div class="text-[11px] text-navy-300">Layanan IT Support · {{ config('smileit.company') }}</div>
+                <div class="text-xs text-navy-300">Layanan IT Support · {{ config('smileit.company') }}</div>
             </div>
             <a href="{{ route('login') }}" class="ml-auto text-xs text-navy-300 hover:text-white">Login petugas IT</a>
         </div>

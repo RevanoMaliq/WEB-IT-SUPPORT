@@ -34,10 +34,10 @@
                             <input type="text" :name="`checklist[${i}][label]`" x-model="item.label" class="form-input" placeholder="Item pemeriksaan">
                         </label>
                         <input type="text" :name="`checklist[${i}][note]`" x-model="item.note" class="form-input sm:w-64" placeholder="Catatan hasil">
-                        <button type="button" class="text-gray-400 hover:text-red-600" @click="items.splice(i, 1)" title="Hapus"><x-icon name="x" class="h-4 w-4" /></button>
+                        <button type="button" class="text-gray-500 hover:text-red-600" @click="items.splice(i, 1)" title="Hapus"><x-icon name="x" class="h-4 w-4" /></button>
                     </div>
                 </template>
-                <p x-show="items.length === 0" class="text-sm text-gray-400">Belum ada item checklist.</p>
+                <p x-show="items.length === 0" class="text-sm text-gray-500">Belum ada item checklist.</p>
             </div>
         </div>
         <div class="card">

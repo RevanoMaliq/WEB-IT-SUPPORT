@@ -16,7 +16,7 @@
                     </div>
                     <div class="mt-3 flex items-center gap-2 text-sm">
                         <span class="rounded bg-navy-50 px-2 py-0.5 text-navy-800">{{ $l->fromLocation->name }}</span>
-                        <span class="text-gray-400">⟷</span>
+                        <span class="text-gray-500">⟷</span>
                         <span class="rounded bg-navy-50 px-2 py-0.5 text-navy-800">{{ $l->toLocation?->name ?? ($l->provider ?: 'Internet') }}</span>
                     </div>
                     <div class="mt-2 text-xs text-gray-500">{{ $l->provider }}{{ $l->bandwidth ? ' · '.$l->bandwidth : '' }}{{ $l->local_subnet ? ' · '.$l->local_subnet : '' }}{{ $l->remote_subnet ? ' → '.$l->remote_subnet : '' }}</div>

@@ -27,6 +27,6 @@
                 @endif
             </div>
         </div>
-        <div class="text-xs text-gray-400">Dibuat {{ tgl($link->created_at, 'd M Y H:i') }} · Diubah {{ tgl($link->updated_at, 'd M Y H:i') }}</div>
+        <div class="text-xs text-gray-500">Dibuat {{ tgl($link->created_at, 'd M Y H:i') }} · Diubah {{ tgl($link->updated_at, 'd M Y H:i') }}</div>
     </div>
 </x-app-layout>

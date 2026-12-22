@@ -20,7 +20,7 @@
                             <div class="truncate text-xs text-gray-500">{{ $sub }}</div>
                         </a>
                     @empty
-                        <p class="px-5 py-4 text-sm text-gray-400">Tidak ditemukan.</p>
+                        <p class="px-5 py-4 text-sm text-gray-500">Tidak ditemukan.</p>
                     @endforelse
                 </div>
             @endforeach

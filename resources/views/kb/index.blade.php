@@ -10,7 +10,7 @@
                 <a href="{{ route('kb.index') }}" class="flex justify-between rounded-lg px-3 py-2 text-sm {{ ! request('category') ? 'bg-royal-50 font-medium text-royal-700' : 'text-gray-700 hover:bg-gray-50' }}"><span>Semua artikel</span></a>
                 @foreach ($categories as $c)
                     <a href="{{ route('kb.index', ['category' => $c->id]) }}" class="flex justify-between rounded-lg px-3 py-2 text-sm {{ (string) request('category') === (string) $c->id ? 'bg-royal-50 font-medium text-royal-700' : 'text-gray-700 hover:bg-gray-50' }}">
-                        <span class="truncate">{{ $c->name }}</span><span class="text-xs text-gray-400">{{ $c->articles_count }}</span>
+                        <span class="truncate">{{ $c->name }}</span><span class="text-xs text-gray-500">{{ $c->articles_count }}</span>
                     </a>
                 @endforeach
             </div>
@@ -19,7 +19,7 @@
             <form method="GET" class="mb-4 flex gap-2">
                 <input type="hidden" name="category" value="{{ request('category') }}">
                 <div class="relative flex-1">
-                    <x-icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                    <x-icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
                     <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari panduan, SOP, langkah troubleshooting…" class="form-input py-2.5 pl-9">
                 </div>
                 @can('manage')
@@ -39,7 +39,7 @@
                                 </div>
                                 <h3 class="font-semibold text-navy-900">{{ $a->title }}</h3>
                                 @if ($a->summary)<p class="mt-1 line-clamp-2 text-sm text-gray-600">{{ $a->summary }}</p>@endif
-                                <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-gray-400">
+                                <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
                                     <span>v{{ $a->version }} · diperbarui {{ $a->updated_at->diffForHumans() }}{{ $a->editor ? ' oleh '.$a->editor->name : '' }}</span>
                                     @foreach ($a->tagList() as $t)<span class="badge bg-gray-100 text-gray-600">#{{ $t }}</span>@endforeach
                                 </div>

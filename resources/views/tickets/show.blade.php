@@ -50,5 +50,5 @@
             </form>
         @endif
     </div>
-    <p class="mt-4 text-center text-xs text-gray-400"><a href="{{ route('tickets.create') }}" class="hover:underline">Buat tiket baru</a></p>
+    <p class="mt-4 text-center text-xs text-gray-500"><a href="{{ route('tickets.create') }}" class="hover:underline">Buat tiket baru</a></p>
 </x-guest-layout>

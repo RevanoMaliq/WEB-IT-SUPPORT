@@ -42,11 +42,11 @@
                                 @if ($e->access_url)<div class="truncate font-mono text-xs text-royal-700">{{ $e->access_url }}</div>@endif
                             </div>
                             <div class="lg:col-span-3">
-                                <div class="text-[11px] uppercase tracking-wide text-gray-400">Username</div>
+                                <div class="text-xs uppercase tracking-wide text-gray-500">Username</div>
                                 <div class="truncate font-mono text-sm">{{ $e->username ?? '-' }}</div>
                             </div>
                             <div class="lg:col-span-3">
-                                <div class="text-[11px] uppercase tracking-wide text-gray-400">Password</div>
+                                <div class="text-xs uppercase tracking-wide text-gray-500">Password</div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="min-w-0 flex-1 truncate font-mono text-sm" x-text="revealed['{{ $e->id }}:secret'] ?? '••••••••••••'"></span>
                                     <button type="button" class="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-royal-600" @click="toggle({{ $e->id }}, '{{ route('vault.reveal', $e) }}')" :title="revealed['{{ $e->id }}:secret'] !== undefined ? 'Sembunyikan' : 'Lihat'">
@@ -55,7 +55,7 @@
                                     </button>
                                     <button type="button" class="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-royal-600" @click="copy({{ $e->id }}, '{{ route('vault.reveal', $e) }}')" title="Salin"><x-icon name="copy" class="h-4 w-4" /></button>
                                 </div>
-                                <div class="text-[11px] text-gray-400">Diganti {{ $e->password_changed_at ? $e->password_changed_at->diffForHumans() : '-' }}</div>
+                                <div class="text-xs text-gray-500">Diganti {{ $e->password_changed_at ? $e->password_changed_at->diffForHumans() : '-' }}</div>
                             </div>
                             <div class="flex items-center gap-2 lg:col-span-2 lg:justify-end">
                                 @if ($e->getRawOriginal('secret_notes'))

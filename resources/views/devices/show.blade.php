@@ -49,7 +49,7 @@
                         <x-badge :value="$i->status" :label="$i->statusLabel()" />
                     </a>
                 @empty
-                    <p class="px-5 py-4 text-sm text-gray-400">Belum ada permasalahan tercatat.</p>
+                    <p class="px-5 py-4 text-sm text-gray-500">Belum ada permasalahan tercatat.</p>
                 @endforelse
             </div>
 
@@ -62,7 +62,7 @@
                         <x-badge :value="$m->status" :label="$m->statusLabel()" />
                     </a>
                 @empty
-                    <p class="px-5 py-4 text-sm text-gray-400">Belum ada maintenance tercatat.</p>
+                    <p class="px-5 py-4 text-sm text-gray-500">Belum ada maintenance tercatat.</p>
                 @endforelse
             </div>
 
@@ -119,10 +119,10 @@
                                 @endcan
                             </div>
                             <div class="text-sm text-gray-800">{{ $h->description }}</div>
-                            @if ($h->user)<div class="text-xs text-gray-400">oleh {{ $h->user->name }}</div>@endif
+                            @if ($h->user)<div class="text-xs text-gray-500">oleh {{ $h->user->name }}</div>@endif
                         </li>
                     @empty
-                        <li class="text-sm text-gray-400">Belum ada riwayat.</li>
+                        <li class="text-sm text-gray-500">Belum ada riwayat.</li>
                     @endforelse
                 </ol>
             </div>

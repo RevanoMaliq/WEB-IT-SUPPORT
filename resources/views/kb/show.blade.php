@@ -21,7 +21,7 @@
         </article>
         <aside class="space-y-6">
             @if ($article->tagList())
-                <div class="card card-body"><div class="mb-2 text-xs font-semibold uppercase text-gray-400">Tag</div><div class="flex flex-wrap gap-1.5">@foreach ($article->tagList() as $t)<a href="{{ route('kb.index', ['tag' => $t]) }}" class="badge bg-royal-50 text-royal-700 hover:bg-royal-100">#{{ $t }}</a>@endforeach</div></div>
+                <div class="card card-body"><div class="mb-2 text-xs font-semibold uppercase text-gray-500">Tag</div><div class="flex flex-wrap gap-1.5">@foreach ($article->tagList() as $t)<a href="{{ route('kb.index', ['tag' => $t]) }}" class="badge bg-royal-50 text-royal-700 hover:bg-royal-100">#{{ $t }}</a>@endforeach</div></div>
             @endif
             <div class="card">
                 <div class="card-header"><h2 class="card-title">Riwayat Versi</h2></div>

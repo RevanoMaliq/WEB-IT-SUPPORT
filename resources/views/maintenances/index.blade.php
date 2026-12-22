@@ -23,9 +23,9 @@
                     <thead><tr><th>Jadwal</th><th>Kegiatan</th><th class="hidden md:table-cell">Lokasi / Perangkat</th><th class="hidden lg:table-cell">Checklist</th><th class="hidden lg:table-cell">Biaya</th><th>Status</th><th class="hidden md:table-cell">Berikutnya</th></tr></thead>
                     <tbody>
                     @foreach ($items as $m)
-                        <tr class="cursor-pointer" onclick="window.location='{{ route('maintenances.show', $m) }}'">
+                        <tr class="relative cursor-pointer">
                             <td class="whitespace-nowrap text-xs {{ $m->isOverdue() ? 'font-semibold text-red-600' : '' }}">{{ tgl($m->scheduled_date) }}@if ($m->performed_date)<div class="text-gray-500">Dilaksanakan {{ tgl($m->performed_date) }}</div>@endif</td>
-                            <td><div class="font-medium text-navy-900">{{ $m->title }}</div><div class="text-xs text-gray-500">{{ $m->typeLabel() }}{{ $m->technician ? ' · '.$m->technician->name : '' }}</div></td>
+                            <td><div class="font-medium text-navy-900"><a href="{{ route('maintenances.show', $m) }}" class="after:absolute after:inset-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500">{{ $m->title }}</a></div><div class="text-xs text-gray-500">{{ $m->typeLabel() }}{{ $m->technician ? ' · '.$m->technician->name : '' }}</div></td>
                             <td class="hidden md:table-cell">{{ $m->location->name }}<div class="text-xs text-gray-500">{{ $m->device?->name }}</div></td>
                             <td class="hidden lg:table-cell text-xs">{{ $m->checklistProgress() }}</td>
                             <td class="hidden lg:table-cell text-xs">{{ $m->cost > 0 ? rupiah($m->cost) : '-' }}</td>

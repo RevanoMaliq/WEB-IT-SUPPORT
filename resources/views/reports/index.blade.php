@@ -37,7 +37,7 @@
                     @forelse ($rows as $k => $v)
                         <div><div class="flex justify-between text-xs"><span class="text-gray-600">{{ $k }}</span><span class="font-semibold">{{ $v }}</span></div><div class="mt-1 h-1.5 rounded-full bg-gray-100"><div class="h-1.5 rounded-full bg-royal-500" style="width: {{ round($v / $max * 100) }}%"></div></div></div>
                     @empty
-                        <p class="text-sm text-gray-400">Tidak ada data.</p>
+                        <p class="text-sm text-gray-500">Tidak ada data.</p>
                     @endforelse
                 </div>
             </div>
@@ -47,7 +47,7 @@
     <div class="card mt-6 overflow-hidden">
         <div class="card-header"><h2 class="card-title">Permasalahan & Solusi pada Periode</h2><span class="text-xs text-gray-500">{{ $data['issues']->count() }}</span></div>
         @if ($data['issues']->isEmpty())
-            <p class="px-5 py-4 text-sm text-gray-400">Tidak ada.</p>
+            <p class="px-5 py-4 text-sm text-gray-500">Tidak ada.</p>
         @else
             <div class="table-wrap"><table class="table">
                 <thead><tr><th>Kode</th><th>Tanggal</th><th>Lokasi</th><th>Permasalahan</th><th class="hidden lg:table-cell">Solusi</th><th>Status</th></tr></thead>
@@ -64,7 +64,7 @@
             @forelse ($data['maintenances'] as $m)
                 <a href="{{ route('maintenances.show', $m) }}" class="flex items-center gap-3 border-b border-gray-50 px-5 py-2 text-sm last:border-0 hover:bg-gray-50"><span class="w-20 shrink-0 text-xs text-gray-500">{{ tgl($m->scheduled_date, 'd M') }}</span><span class="flex-1 truncate">{{ $m->title }}</span><x-badge :value="$m->status" :label="$m->statusLabel()" /></a>
             @empty
-                <p class="px-5 py-4 text-sm text-gray-400">Tidak ada.</p>
+                <p class="px-5 py-4 text-sm text-gray-500">Tidak ada.</p>
             @endforelse
         </div>
         <div class="card overflow-hidden">
@@ -72,7 +72,7 @@
             @forelse ($data['followUps'] as $a)
                 <div class="border-b border-gray-50 px-5 py-2 text-sm last:border-0"><div class="font-medium text-navy-900">{{ $a->title }}</div><div class="text-xs text-amber-700">{{ $a->follow_up }}</div><div class="text-xs text-gray-500">{{ tgl($a->date) }} · {{ $a->user?->name }}</div></div>
             @empty
-                <p class="px-5 py-4 text-sm text-gray-400">Tidak ada tindak lanjut terbuka.</p>
+                <p class="px-5 py-4 text-sm text-gray-500">Tidak ada tindak lanjut terbuka.</p>
             @endforelse
         </div>
     </div>
@@ -80,7 +80,7 @@
     <div class="card mt-6 overflow-hidden">
         <div class="card-header"><h2 class="card-title">Detail Aktivitas</h2><span class="text-xs text-gray-500">{{ $data['activities']->count() }}</span></div>
         @if ($data['activities']->isEmpty())
-            <p class="px-5 py-4 text-sm text-gray-400">Tidak ada.</p>
+            <p class="px-5 py-4 text-sm text-gray-500">Tidak ada.</p>
         @else
             <div class="table-wrap"><table class="table">
                 <thead><tr><th>Tanggal</th><th>Petugas</th><th>Kategori</th><th>Pekerjaan</th><th class="hidden md:table-cell">Durasi</th><th>Status</th></tr></thead>

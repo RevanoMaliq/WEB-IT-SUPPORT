@@ -21,7 +21,7 @@
                             <div><div class="{{ $item['done'] ? 'text-gray-800' : 'text-gray-500' }}">{{ $item['label'] }}</div>@if (! empty($item['note']))<div class="text-xs text-gray-500">{{ $item['note'] }}</div>@endif</div>
                         </li>
                     @empty
-                        <li class="px-5 py-4 text-sm text-gray-400">Tidak ada checklist.</li>
+                        <li class="px-5 py-4 text-sm text-gray-500">Tidak ada checklist.</li>
                     @endforelse
                 </ul>
             </div>

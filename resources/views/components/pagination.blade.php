@@ -9,7 +9,7 @@
             @endif
             @foreach ($elements as $element)
                 @if (is_string($element))
-                    <span class="hidden px-2 text-gray-400 sm:inline">…</span>
+                    <span class="hidden px-2 text-gray-500 sm:inline">…</span>
                 @endif
                 @if (is_array($element))
                     @foreach ($element as $page => $url)

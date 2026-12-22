@@ -14,6 +14,6 @@
     </div>
     @if ($article->summary)<p class="mb-4 italic text-gray-600">{{ $article->summary }}</p>@endif
     <div class="prose-content">{!! $article->body !!}</div>
-    <div class="mt-10 border-t pt-2 text-[10px] text-gray-400">Dokumen internal — dicetak {{ now()->translatedFormat('d F Y H:i') }}</div>
+    <div class="mt-10 border-t pt-2 text-xs text-gray-500">Dokumen internal — dicetak {{ now()->translatedFormat('d F Y H:i') }}</div>
 </body>
 </html>

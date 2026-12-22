@@ -19,7 +19,7 @@
                             @if ($issue->$field)
                                 <div class="whitespace-pre-line text-sm text-gray-800 {{ $field === 'solution' ? 'rounded-lg bg-emerald-50 p-3 ring-1 ring-emerald-100' : '' }}">{{ $issue->$field }}</div>
                             @else
-                                <div class="text-sm text-gray-400">Belum diisi.</div>
+                                <div class="text-sm text-gray-500">Belum diisi.</div>
                             @endif
                         </div>
                     @endforeach
@@ -57,7 +57,7 @@
                             </div>
                             <div class="whitespace-pre-line text-sm text-gray-800">{{ $u->note }}</div>
                             @if ($issue->isTicket())
-                                <div class="mt-0.5 text-[11px] {{ $u->from_reporter ? 'text-royal-600' : ($u->is_public ? 'text-emerald-600' : 'text-gray-400') }}">{{ $u->from_reporter ? 'Dari pelapor' : ($u->is_public ? 'Terlihat oleh pelapor' : 'Catatan internal') }}</div>
+                                <div class="mt-0.5 text-xs {{ $u->from_reporter ? 'text-royal-600' : ($u->is_public ? 'text-emerald-600' : 'text-gray-500') }}">{{ $u->from_reporter ? 'Dari pelapor' : ($u->is_public ? 'Terlihat oleh pelapor' : 'Catatan internal') }}</div>
                             @endif
                         </li>
                     @endforeach
@@ -100,7 +100,7 @@
                         <div class="line-clamp-2 text-xs text-gray-500">{{ $s->solution }}</div>
                     </a>
                 @empty
-                    <p class="px-5 py-4 text-sm text-gray-400">Belum ada kasus serupa dengan solusi.</p>
+                    <p class="px-5 py-4 text-sm text-gray-500">Belum ada kasus serupa dengan solusi.</p>
                 @endforelse
             </div>
             <x-meta :model="$issue" />

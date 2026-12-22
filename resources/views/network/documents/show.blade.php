@@ -13,7 +13,7 @@
                 @if ($doc->content)
                     <div class="prose-content">{!! $doc->content !!}</div>
                 @else
-                    <p class="text-sm text-gray-400">Tidak ada isi teks. Lihat file lampiran.</p>
+                    <p class="text-sm text-gray-500">Tidak ada isi teks. Lihat file lampiran.</p>
                 @endif
             </div>
         </div>

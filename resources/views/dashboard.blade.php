@@ -49,12 +49,12 @@
                     </a>
                 @endforeach
                 <div class="border-t border-gray-100 pt-3">
-                    <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">Per kategori</div>
+                    <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Per kategori</div>
                     <div class="flex flex-wrap gap-1.5">
                         @forelse ($byCategory as $c)
                             <a href="{{ route('devices.index', $q + ['category' => $c->id]) }}" class="badge bg-navy-50 text-navy-700 ring-1 ring-navy-100 hover:bg-navy-100">{{ $c->name }} · {{ $c->devices_count }}</a>
                         @empty
-                            <span class="text-xs text-gray-400">Belum ada perangkat terdaftar.</span>
+                            <span class="text-xs text-gray-500">Belum ada perangkat terdaftar.</span>
                         @endforelse
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                 <a href="{{ route('maintenances.show', $m) }}" class="flex items-center gap-3 border-b border-gray-50 px-4 py-3 last:border-0 hover:bg-gray-50 sm:px-5">
                     <div class="w-12 shrink-0 rounded-lg py-1 text-center {{ $m->isOverdue() ? 'bg-red-50 text-red-700' : 'bg-royal-50 text-royal-700' }}">
                         <div class="text-base font-semibold leading-none">{{ $m->scheduled_date->format('d') }}</div>
-                        <div class="text-[10px] uppercase">{{ $m->scheduled_date->translatedFormat('M') }}</div>
+                        <div class="text-xs uppercase">{{ $m->scheduled_date->translatedFormat('M') }}</div>
                     </div>
                     <div class="min-w-0">
                         <div class="truncate text-sm font-medium text-navy-900">{{ $m->title }}</div>
@@ -92,7 +92,7 @@
             </div>
             @forelse ($recentActivities as $a)
                 <div class="flex items-start gap-3 border-b border-gray-50 px-4 py-3 last:border-0 sm:px-5">
-                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-50 text-[11px] font-semibold text-navy-700">{{ $a->user?->initials() }}</div>
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-50 text-xs font-semibold text-navy-700">{{ $a->user?->initials() }}</div>
                     <div class="min-w-0 flex-1">
                         <div class="text-sm text-navy-900"><span class="font-medium">{{ $a->title }}</span></div>
                         <div class="text-xs text-gray-500">{{ $a->user?->name }} · {{ $a->categoryLabel() }} · {{ $a->location?->name ?? '-' }} · {{ tgl($a->date) }}</div>

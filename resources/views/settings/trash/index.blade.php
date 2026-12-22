@@ -3,7 +3,7 @@
     <div class="grid gap-6 lg:grid-cols-4">
         <aside class="card p-2">
             @foreach (\App\Http\Controllers\Settings\TrashController::TYPES as $k => [, $label])
-                <a href="{{ route('settings.trash.index', ['type' => $k]) }}" class="flex justify-between rounded-lg px-3 py-2 text-sm {{ $type === $k ? 'bg-royal-50 font-medium text-royal-700' : 'text-gray-700 hover:bg-gray-50' }}"><span>{{ $label }}</span><span class="text-xs text-gray-400">{{ $counts[$k] }}</span></a>
+                <a href="{{ route('settings.trash.index', ['type' => $k]) }}" class="flex justify-between rounded-lg px-3 py-2 text-sm {{ $type === $k ? 'bg-royal-50 font-medium text-royal-700' : 'text-gray-700 hover:bg-gray-50' }}"><span>{{ $label }}</span><span class="text-xs text-gray-500">{{ $counts[$k] }}</span></a>
             @endforeach
         </aside>
         <div class="card overflow-hidden lg:col-span-3">
