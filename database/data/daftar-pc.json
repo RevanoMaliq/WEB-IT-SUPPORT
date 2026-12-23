@@ -1,0 +1,1285 @@
+{
+  "sumber": "Impor Excel 11 Juli 2026",
+  "perangkat": [
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 2,
+      "nama": "ADMIN (X)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 610",
+        "Storage": "Lexar SSD NS100 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 3,
+      "nama": "ADMIN (BU INUN)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Bu Inun",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-760",
+        "Motherboard": "Samsung DeskTop System Intel H55 (IbexPeak DH)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 740",
+        "Storage": "MidasForce SSD 128GB (OS), HDD WDC WD3200BEKT-75PVMT1 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 4,
+      "nama": "ADMIN (MEYLINDA)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Meylinda",
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "kimtigo SSD 120GB (OS), HDD WDC WD3200BEKT-75PVMT1 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 5,
+      "nama": "ADMIN (ELLI)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Elli",
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 6,
+      "nama": "ADMIN (WIDYA)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Widya",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "QWERTY H81 Intel H81 (Lynx Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "Colorful SL300 128GB (OS), HDD WDC WD5000AAJS-00LA70 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 7,
+      "nama": "FINISHING",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "Intel H81 (Lynx Point)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "WDC WD3200BEKT-75PVMT1 (OS) (DATA)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 8,
+      "nama": "UV XENONS",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "Colorful SL300 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 9,
+      "nama": "UV DTF",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-3570",
+        "Motherboard": "INTEL Corporation B75 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 610",
+        "Storage": "WD Green 2.5 240GB (OS), Seagate ST500DM002-1BD142 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 10,
+      "nama": "HIRES XENONS",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "Colorful SL300 128GB (OS), Seagate ST3500312CS (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 11,
+      "nama": "INDOOR EPSON B / CUT INOVATECH",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "QWERTY H61",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "GIGABYTE GP-GSTFS31256GTND SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 12,
+      "nama": "CUT VULCAN / INOVATECH",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Xeon E3-1226 v3",
+        "Motherboard": "DELL 048DY8 Intel C226 (Lynx Point Server Advanced)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics P4600/P4700",
+        "Storage": "Seagate ST3500414CS (OS) (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 13,
+      "nama": "DIE CUT JINWEI",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "WD Green SATA SSD 2.5 250GB (OS), Seagate ST1000VM002-1SD102 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 14,
+      "nama": "ANTRIAN (KLIK)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3210",
+        "Motherboard": "ASUS P8H61-M LX3 PLUS R2.0 Intel H61 (Cougar Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "WDC WDS240G2G0A-00JH30 (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 15,
+      "nama": "ANTRIAN (MONITOR)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3240",
+        "Motherboard": "INTEL Corporation H61 Intel H61 (Cougar Point)",
+        "RAM": "2 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "Seagate ST3250318AS (OS)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 16,
+      "nama": "KASIR 1",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-2400",
+        "Motherboard": "DELL 0VNP2H Intel Q67 (Cougar Point) [B3]",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2000",
+        "Storage": "WD Green SATA SSD 2.5 250GB (OS), Seagate ST500DM002-1BD142 (DATA)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 17,
+      "nama": "KASIR 2",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "QWERTY H81 Intel H81 (Lynx Point)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 18,
+      "nama": "CS (BU ANA)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Bu Ana",
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 19,
+      "nama": "CS (PB)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-2400",
+        "Motherboard": "DELL 0VNP2H",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2000",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 20,
+      "nama": "DESIGN 1 (9)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-12400",
+        "Motherboard": "ASRock B760M-HDV/M.2 Intel B760 (Raptor Lake-S PCH)",
+        "RAM": "16 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics 729",
+        "Storage": "ADATA LEGEND 850 LITE (OS) (DATA)",
+        "Sistem Operasi": "Windows 11 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 21,
+      "nama": "DESIGN 2 (10)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-12400",
+        "Motherboard": "ASRock B760M-HDV/M.2 Intel B760 (Raptor Lake-S PCH)",
+        "RAM": "16 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics 730",
+        "Storage": "ADATA LEGEND 850 LITE (OS) (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 22,
+      "nama": "CS WA",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-3570",
+        "Motherboard": "INTEL Corporation B75 Intel C216 (Panther Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 610",
+        "Storage": "MSI SPATIUM S270 240GB SATA (OS), Seagate ST500DM002-1BD142 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 23,
+      "nama": "EMAIL X (SHIERA)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Shiera",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-3470",
+        "Motherboard": "INTEL Corporation B75 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 610",
+        "Storage": "MSI SPATIUM S270 240GB SATA (OS), Seagate ST500DM002-1BD142 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 24,
+      "nama": "EMAIL 1 (AYUNI)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Ayuni",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-6400",
+        "Motherboard": "LENOVO 30D9 Intel H110 (Skylake PCH-H)",
+        "RAM": "8 GB DDR4 SDRAM",
+        "GPU": "Intel HD Graphics 530",
+        "Storage": "WDC WDS240G2G0A-00JH30 (OS), Seagate ST1000DM014-2UB10D (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 25,
+      "nama": "EMAIL 2",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-12400",
+        "Motherboard": "ASRock B760M-HDV/M.2 Intel B760 (Raptor Lake-S PCH)",
+        "RAM": "16 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics 730",
+        "Storage": "ADATA LEGEND 850 LITE (OS) (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 26,
+      "nama": "DESKPRINT 2",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Xeon E3-1226 v3",
+        "Motherboard": "DELL 0JVY7H Intel C226 (Lynx Point Server Advanced)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics P4600/P4700",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS), Seagate ST3500312CS (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 27,
+      "nama": "DESKPRINT 3",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3220",
+        "Motherboard": "ASUS H61M-E Intel H61 (Cougar Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "AMD Radeon R5 230/HD 6450",
+        "Storage": "SanDisk SDSSDA-1T00 (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 28,
+      "nama": "DESKPRINT 4",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "AMD Radeon HD 5450/5470/5490/5530/6230/6250/6290",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS), Seagate ST1000VM002-1SD102 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 29,
+      "nama": "LAYOUT",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-7600",
+        "Motherboard": "GIGABYTE B250M-Gaming 3-CF Intel B250 (Kaby Lake)",
+        "RAM": "16 GB DDR4 SDRAM",
+        "GPU": "Intel HD Graphics 630",
+        "Storage": "MSI M450 500GB (OS) (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 30,
+      "nama": "UV FLATBED",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "kimtigo SSD 120GB (OS), Seagate ST500DM002-1SB10A (DATA)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 31,
+      "nama": "KONIKA C7090",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "QWERTY H81 Intel H81 (Lynx Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "RAMOS M.2 2280 NVMe 256GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 32,
+      "nama": "KONIKA C6100",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-2600",
+        "Motherboard": "ASUS H61M-C Intel H61 (Cougar Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2000",
+        "Storage": "WDC WD5000AAKX-19U6AA0 (OS)(DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 33,
+      "nama": "CHECK",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3220",
+        "Motherboard": "ASUS H61M-E Intel H61 (Cougar Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 34,
+      "nama": "GHONGZENG",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "QWERTY H81 Intel H81 (Lynx Point)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "RAMOS M.2 2280 NVMe 256GB SSD",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 35,
+      "nama": "UJET",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4570",
+        "Motherboard": "QWERTY H81 Intel H81 (Lynx Point)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 36,
+      "nama": "WAREHOUSE (JAKA)",
+      "kategori": "PC",
+      "lokasi": "NGL",
+      "pengguna": "Jaka",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "QWERTY H81 Intel H81 (Lynx Point)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE ISLANDS",
+      "no": 37,
+      "nama": "FILE SHARE",
+      "kategori": "SRV",
+      "lokasi": "NGL",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-3570",
+        "Motherboard": "INTEL Corporation B75 Intel B75 (Panther Point-M Enhanced)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS), Seagate ST3500312CS (DATA), Seagate ST500DM002-1BD142 (DATA)",
+        "Sistem Operasi": "Windows Server 2022 Datacenter"
+      }
+    },
+    {
+      "lembar": "SMK & MSI",
+      "no": 1,
+      "nama": "3D",
+      "kategori": "PC",
+      "lokasi": "SMK",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "",
+        "Motherboard": "",
+        "RAM": "",
+        "GPU": "",
+        "Storage": "",
+        "Sistem Operasi": ""
+      }
+    },
+    {
+      "lembar": "SMK & MSI",
+      "no": 2,
+      "nama": "LASER CUT AKRILIK",
+      "kategori": "PC",
+      "lokasi": "SMK",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "Colorful SL300 128GB (OS), WDC WD3200BEKT-75PVMT1 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMK & MSI",
+      "no": 3,
+      "nama": "KAIN",
+      "kategori": "PC",
+      "lokasi": "SMK",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-12400",
+        "Motherboard": "MSI PRO B760M-A WIFI (MS-7D99) Intel B760 (Raptor Lake-S PCH)",
+        "RAM": "32 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics 730",
+        "Storage": "NVME MSI M450 500GB (OS), HDD WDC WD20EZBX-00AYRA0 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMK & MSI",
+      "no": 4,
+      "nama": "UV TUMBLER",
+      "kategori": "PC",
+      "lokasi": "SMK",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-14700",
+        "Motherboard": "MSI PRO B760-P II (MS-7E29)",
+        "RAM": "16 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics",
+        "Storage": "NVME MSI M450 500GB V1 (OS), WDC WD20EZBX-00AYRA0 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMK & MSI",
+      "no": 5,
+      "nama": "SUBLIM",
+      "kategori": "PC",
+      "lokasi": "SMK",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Xeon E3-1225 v5",
+        "Motherboard": "DELL 07T4MC Intel C236 (Skylake PCH-H)",
+        "RAM": "32 GB DDR4 SDRAM",
+        "GPU": "Intel HD Graphics P530",
+        "Storage": "Colorful SL300 128GB (OS), Seagate ST3500312CS (DATA1), WDC WD5000AAKX-001CA0 (DATA2)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMK & MSI",
+      "no": 6,
+      "nama": "DTF",
+      "kategori": "PC",
+      "lokasi": "SMK",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-760",
+        "Motherboard": "Foxconn H55MXV Series Intel H55 (IbexPeak DH)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 710",
+        "Storage": "MidasForce SSD 128GB (OS), Seagate ST1000DM014-2UB10D (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMK & MSI",
+      "no": 7,
+      "nama": "MSI (PAK SIS)",
+      "kategori": "PC",
+      "lokasi": "MSI",
+      "pengguna": "Pak Sis",
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3240",
+        "Motherboard": "GIGABYTE H61M-DS2 Intel H61 (Cougar Point)",
+        "RAM": "6 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 1,
+      "nama": "SERVER SINTESA",
+      "kategori": "SRV",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-12700",
+        "Motherboard": "MSI PRO B760M-A WIFI (MS-7D99)",
+        "RAM": "32 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics 770",
+        "Storage": "SSD M.2 GEN4 MSI M450 500GB (OS), SSD M.2 GEN4 MSI M450 500GB (DATA SSD SINTESA), HDD SATA WDC WD20EZBX-00AYRA0 (DATA HDD BACKUP SINTESA)",
+        "Sistem Operasi": "Windows 11 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 2,
+      "nama": "ADMIN (X)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-2600K",
+        "Motherboard": "ASUS H61M-K Intel H61 (Cougar Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 3000",
+        "Storage": "SSD SATA RAMOS 2.5 inch SATA 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 3,
+      "nama": "ADMIN (RINDY)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Rindy",
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3210",
+        "Motherboard": "DELL 0GY6Y8 Intel Q77 (Panther Point DO)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS), HDD WDC WD3200BEKT-75PVMT1 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 4,
+      "nama": "ADMIN (OKTA)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Okta",
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3210",
+        "Motherboard": "DELL 0GY6Y8 Intel Q77 (Panther Point DO)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "Lexar SSD NS100 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 5,
+      "nama": "FINISHING",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "DELL 0WMJ54 Intel H81 (Lynx Point)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "Lexar SSD NS100 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 6,
+      "nama": "BLUWIN",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce 210",
+        "Storage": "SSD WDC WDS500G2B0A-00SM50 (OS) (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 7,
+      "nama": "WAREHOUSE",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "Lexar SSD NS100 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 8,
+      "nama": "ONLINE (BAGUS)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Bagus",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "QWERTY H81 Intel H81 (Lynx Point)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "RAMOS M.2 2280 NVMe 256GB SSD (OS) (DATA), HDD",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 9,
+      "nama": "ONLINE (OLIVE)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Olive",
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "GIGABYTE H61M-S2PV REV 2.2 Intel H61 (Cougar Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS), Seagate ST250DM000-1BD141 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 10,
+      "nama": "ONLINE (HILDA)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Hilda",
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "Colorful SL300 128GB (OS), WDC WD3200BEKT-75PVMT1 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 11,
+      "nama": "ONLINE (MEI)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Mei",
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "MSI SPATIUM S270 240GB SATA (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 12,
+      "nama": "INDOOR (CUTTING MIMAKI, EPSON B)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "AMD A8-7600",
+        "Motherboard": "ASUS A58M-E AMD A58 (Bolton-D2)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "AMD Radeon R7 Series",
+        "Storage": "HDD WDC WD5000AAKX-08U6AA0 (OS) (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 13,
+      "nama": "INDOOR (EPSON S, UV, CUTTING SAGA)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-12400",
+        "Motherboard": "MSI B760 GAMING PLUS WIFI (MS-7D98) Intel B760 (Raptor Lake-S PCH)",
+        "RAM": "32 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics 730",
+        "Storage": "MSI M450 500GB V1 (OS), HDD WDC WD20EZBX-00AYRA0 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 14,
+      "nama": "GHONGZENG",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4570",
+        "Motherboard": "DELL 0WMJ54 Intel H81 (Lynx Point)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "HDD Seagate ST3320311CS (OS) (DATA)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 15,
+      "nama": "UV FLATBED",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "SSD MSI S270 240GB (OS), HDD WDC WD3200BEKT-75PVMT1 (DATA)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 16,
+      "nama": "DIE CUT TPS",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-6700",
+        "Motherboard": "LENOVO 30D9 Intel H110 (Skylake PCH-H)",
+        "RAM": "8 GB DDR4 SDRAM",
+        "GPU": "[FAKE] NVIDIA GeForce 210",
+        "Storage": "SSD MSI S270 240GB (OS), HDD Seagate ST3320311CS (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 17,
+      "nama": "MARKING",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Pentium G2030",
+        "Motherboard": "INTEL B75 Intel Q77 (Panther Point DO)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "SSD sata 64GB (OS)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 18,
+      "nama": "LASER CUT AKRLIK (GRAFIR)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "SSD sata Colorful SL300 128GB (OS)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 19,
+      "nama": "KONIKA",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "WD Green 2.5 240GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 20,
+      "nama": "DESKPRINT 1 (FAJAR)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Fajar",
+      "spesifikasi": {
+        "Processor": "Intel Core i3-12100",
+        "Motherboard": "ASUS PRIME H610M-K D4 Intel H610 (Alder Lake-S PCH)",
+        "RAM": "16 GB DDR4 SDRAM",
+        "GPU": "Intel UHD Graphics 730",
+        "Storage": "Lexar SSD NM620 256GB (OS) SATA Seagate ST250DM000-1BD141 (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 21,
+      "nama": "DESKPRINT 2 (NOVI)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Novi",
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "Lexar SSD NS100 128GB (OS), TOSHIBA MQ01ACF032 (DATA)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 22,
+      "nama": "DESKPRINT 3 (ROBIN)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Robin",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-6400",
+        "Motherboard": "LENOVO 30D9 Intel H110 (Skylake PCH-H)",
+        "RAM": "8 GB DDR4 SDRAM",
+        "GPU": "Intel HD Graphics 530",
+        "Storage": "SSD SATA WDC WDS240G2G0A-00JH30 (OS)(DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 23,
+      "nama": "DESKPRINT 4 (DESIGN)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-12400",
+        "Motherboard": "ASRock B760M-HDV/M.2 Intel B760 (Raptor Lake-S PCH)",
+        "RAM": "16 GB DDR5 SDRAM",
+        "GPU": "Intel UHD Graphics 730",
+        "Storage": "ADATA LEGEND 850 LITE NVME (OS), HDD WDC WD20EARX-00ZUDB0 (HDD)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 24,
+      "nama": "CS PB (CHECK)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-760",
+        "Motherboard": "Samsung Samsung DeskTop System Intel H55 (IbexPeak DH)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 740",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS) (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 25,
+      "nama": "CS PB (PB)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-650",
+        "Motherboard": "DELL 0C522T Intel Q57 (IbexPeak DO)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 26,
+      "nama": "ANTRIAN",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "AMD Radeon R7 340/240",
+        "Storage": "Lexar SSD NS100 128G (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 27,
+      "nama": "KASIR",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3220",
+        "Motherboard": "QWERTY H61 Intel H61 (Cougar Point)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "SSD SATA WD Green 2.5 240GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 28,
+      "nama": "CS WA 1 (DIYU)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Diyu",
+      "spesifikasi": {
+        "Processor": "Intel Core i5-760",
+        "Motherboard": "Foxconn H55MXV Series Intel H55 (IbexPeak DH)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce GT 740",
+        "Storage": "SSD SATA RAMOS SSD 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 29,
+      "nama": "CS WA 2 (GITA)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Gita",
+      "spesifikasi": {
+        "Processor": "Intel Core i3-3240",
+        "Motherboard": "ASUS H61M-D",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 2500",
+        "Storage": "Vi500 SATA III SSD (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 30,
+      "nama": "DESKPRINT EMAIL (CHAMNI)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Chamni",
+      "spesifikasi": {
+        "Processor": "Intel Core i3-7100",
+        "Motherboard": "ECS H110M4-C2H Intel H110 (Skylake PCH-H)",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 630",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD (OS), Seagate ST3500312CS (DATA)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 31,
+      "nama": "DESKPRINT EMAIL (DEKA)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": "Deka",
+      "spesifikasi": {
+        "Processor": "Intel Core i3-7100",
+        "Motherboard": "ECS H110M4-C2H Intel H110 (Skylake PCH-H)",
+        "RAM": "8 GB DDR4 SDRAM",
+        "GPU": "Intel HD Graphics 630",
+        "Storage": "SSD SATA Colorful SL300 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 32,
+      "nama": "DESKPRINT (7)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-2600",
+        "Motherboard": "Intel DH67CL Intel H67 (Cougar Point) [B3]",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "NVIDIA GeForce 210",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD SATA (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 33,
+      "nama": "DESKPRINT (8)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "DELL 0KRC95 Intel Q77 (Panther Point DO)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "RAMOS 2.5 inch SATA 128GB SSD SATA (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 34,
+      "nama": "LAYOUT",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4590",
+        "Motherboard": "GIGABYTE H97-HD3 Intel H97",
+        "RAM": "8 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "Lexar SSD NS100 128GB (OS)",
+        "Sistem Operasi": "Windows 10 PRO"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 35,
+      "nama": "BASYS (GERU)",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-4460",
+        "Motherboard": "GIGABYTE H81M-DS2 Intel H81 (Lynx Point)",
+        "RAM": "4 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4600",
+        "Storage": "Seagate ST500DM002-1SB10A (OS) (DATA)",
+        "Sistem Operasi": "Windows 7 Ultimate"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 36,
+      "nama": "FILE SHARE",
+      "kategori": "SRV",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i7-3770",
+        "Motherboard": "QWERTY H61 Intel H61 (Cougar Point)",
+        "RAM": "16 GB DDR3 SDRAM",
+        "GPU": "Intel HD Graphics 4000",
+        "Storage": "Lexar SSD NS100 128GB (OS), RAMOS M.2 2280 NVMe 256GB SSD (DATA 2), HDD Seagate ST2000DM008-2UB102 (DATA 0), HDD Seagate ST1000DM014-2UB10D (DATA 1)",
+        "Sistem Operasi": "Windows Server 2022 Datacenter"
+      }
+    },
+    {
+      "lembar": "SMILE GRAFIKA",
+      "no": 37,
+      "nama": "PC RUANG MEETING",
+      "kategori": "PC",
+      "lokasi": "RKT",
+      "pengguna": null,
+      "spesifikasi": {
+        "Processor": "Intel Core i5-12400",
+        "Motherboard": "ASRock H610M-H2/M.2",
+        "RAM": "16 GB DDR4 SDRAM",
+        "GPU": "Intel UHD Graphics 730",
+        "Storage": "Lexar SSD NM620 512GB (OS)",
+        "Sistem Operasi": "Windows 11 PRO"
+      }
+    }
+  ]
+}
