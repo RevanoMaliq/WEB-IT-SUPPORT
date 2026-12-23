@@ -36,7 +36,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('view-sensitive', fn (User $u) => $u->canManage());   // vault, konfigurasi, backup
 
         RateLimiter::for('login', fn (Request $r) => Limit::perMinute(5)->by(strtolower((string) $r->input('email')).'|'.$r->ip()));
-        RateLimiter::for('tickets', fn (Request $r) => Limit::perMinutes(10, 8)->by($r->ip()));
+        RateLimiter::for('tickets', fn (Request $r) => Limit::perMinutes(10, 15)->by($r->ip())); // longgar: kantor cabang bisa berbagi 1 IP (NAT/VPN)
         RateLimiter::for('ticket-lookup', fn (Request $r) => Limit::perMinute(10)->by($r->ip()));
         RateLimiter::for('vault', fn (Request $r) => Limit::perMinute(30)->by(optional($r->user())->id ?: $r->ip()));
     }

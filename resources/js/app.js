@@ -212,6 +212,25 @@ window.addEventListener('pageshow', () => {
     });
 });
 
+document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+
+/* ---------- Ingat nama & no. HP pelapor di browser/HP ini (form tiket) ---------- */
+document.querySelectorAll('form[data-remember]').forEach((form) => {
+    const key = form.dataset.remember;
+    const fields = (form.dataset.rememberFields || '').split(',').filter(Boolean);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch { saved = {}; }
+    fields.forEach((name) => {
+        const el = form.elements.namedItem(name);
+        if (el && !el.value && saved[name]) el.value = saved[name];
+    });
+    form.addEventListener('submit', () => {
+        const data = {};
+        fields.forEach((name) => { const el = form.elements.namedItem(name); if (el && el.value) data[name] = el.value.trim(); });
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* mode privat */ }
+    });
+});
+
 /* ---------- Perkecil foto sebelum upload (foto HP sering > batas server) ---------- */
 const shrinkImage = (file, maxSide = 1920, quality = 0.82) =>
     new Promise((resolve) => {

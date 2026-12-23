@@ -13,7 +13,7 @@ class TicketTest extends TestCase
     private function payload(array $over = []): array
     {
         return array_merge([
-            'reporter' => 'Sari', 'reporter_department' => 'Desain', 'reporter_contact' => '0812',
+            'reporter' => 'Sari', 'reporter_department' => 'Desain', 'reporter_contact' => '0812-3456-7890',
             'location_id' => $this->location('RKT')->id, 'category' => 'printer', 'priority' => 'tinggi',
             'title' => 'Printer tidak bisa cetak', 'problem' => 'Muncul error paper jam terus menerus.',
         ], $over);
@@ -78,11 +78,11 @@ class TicketTest extends TestCase
 
     public function test_validation_spam_and_rate_limit(): void
     {
-        $this->post(route('tickets.store'), [])->assertSessionHasErrors(['reporter', 'reporter_department', 'location_id', 'category', 'title', 'problem']);
+        $this->post(route('tickets.store'), [])->assertSessionHasErrors(['reporter', 'reporter_contact', 'location_id', 'category', 'problem'])->assertSessionDoesntHaveErrors(['reporter_department', 'title']);
         $this->post(route('tickets.store'), $this->payload(['website' => 'http://spam']))->assertStatus(422);
         $this->post(route('tickets.store'), $this->payload(['attachments' => [UploadedFile::fake()->create('x.exe', 10)]]))->assertSessionHasErrors('attachments.0');
         $this->assertSame(0, Issue::count());
-        for ($i = 0; $i < 5; $i++) {
+        for ($i = 0; $i < 12; $i++) {
             $this->post(route('tickets.store'), $this->payload());
         }
         $this->post(route('tickets.store'), $this->payload())->assertStatus(429);

@@ -19,8 +19,11 @@
             <x-badge :value="$issue->status" :label="$issue->statusLabel()" class="text-sm" />
         </div>
         <div class="card-body grid gap-x-6 text-sm sm:grid-cols-2">
-            <div class="dl-row"><dt>Pelapor</dt><dd>{{ $issue->reporter }} ({{ $issue->reporter_department }})</dd></div>
+            <div class="dl-row"><dt>Pelapor</dt><dd>{{ $issue->reporter }}{{ $issue->reporter_department ? ' ('.$issue->reporter_department.')' : '' }}</dd></div>
             <div class="dl-row"><dt>Lokasi</dt><dd>{{ $issue->location->name }}</dd></div>
+            @if ($issue->device)
+                <div class="dl-row"><dt>Perangkat</dt><dd>{{ $issue->device->name }} <span class="font-mono text-xs text-gray-500">{{ $issue->device->asset_code }}</span></dd></div>
+            @endif
             <div class="dl-row"><dt>Dikirim</dt><dd>{{ tgl($issue->created_at, 'd M Y H:i') }}</dd></div>
             <div class="dl-row"><dt>Ditangani</dt><dd>{{ $issue->handler?->name ?? 'Menunggu petugas' }}</dd></div>
             <div class="mt-3 sm:col-span-2"><div class="mb-1 text-gray-500">Masalah</div><div class="whitespace-pre-line">{{ $issue->problem }}</div></div>

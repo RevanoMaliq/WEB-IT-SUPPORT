@@ -1,6 +1,7 @@
 <x-app-layout title="Inventaris IT">
     <x-page-header title="Inventaris IT" subtitle="Komputer, server, printer, CCTV, MikroTik, switch, CPE, dan perangkat lainnya.">
         <x-slot:actions>
+            @can('manage')<a href="{{ route('devices.labels', request()->only('q', 'location', 'category', 'status')) }}" target="_blank" class="btn btn-secondary"><x-icon name="qr" class="h-4 w-4" /> Cetak Label QR</a>@endcan
             @can('manage')<a href="{{ route('devices.create', ['location' => request('location')]) }}" class="btn btn-primary"><x-icon name="plus" class="h-4 w-4" /> Tambah Perangkat</a>@endcan
         </x-slot:actions>
     </x-page-header>

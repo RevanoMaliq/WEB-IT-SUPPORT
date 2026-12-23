@@ -73,6 +73,14 @@ Lakukan minimal salah satu, idealnya semua:
 2. **Nginx** – aktifkan blok `allow ... ; deny all;` di file konfigurasi.
 3. **Aplikasi** – isi `ALLOWED_IPS` di `.env` (format CIDR, dipisah koma), lalu `php artisan config:cache`.
 4. **MikroTik** – jangan buat port-forward ke server dari internet; akses dari luar hanya lewat VPN.
+5. **WiFi kantor untuk scan QR** – karyawan membuka form lapor dari HP lewat WiFi kantor, jadi subnet WiFi (mis. `192.168.88.0/24`) harus ikut diizinkan di firewall / `ALLOWED_IPS` / Nginx.
+
+### 6a. Alamat server untuk label QR (wajib sebelum mencetak label)
+QR code di stiker berisi alamat `APP_URL` (atau `QR_BASE_URL`) + `/lapor/p/<kode>`. Karena itu:
+- Server harus punya **IP tetap** (atur static IP atau *DHCP lease → Make Static* di MikroTik). Bila IP server berubah, semua stiker harus dicetak ulang.
+- Lebih baik lagi pakai nama DNS lokal agar server bisa diganti tanpa cetak ulang, mis. di MikroTik: `/ip dns static add name=it.smile address=192.168.10.5` lalu `APP_URL=http://it.smile` (HP harus memakai DNS dari MikroTik — default bila memakai DHCP MikroTik).
+- Jangan memakai `localhost`, `127.0.0.1`, atau `*.test` (Laragon) — tidak bisa dibuka dari HP. `php artisan smileit:check` memperingatkan hal ini.
+- Uji dulu: buka `http://<alamat>/lapor` dari HP yang tersambung WiFi kantor sebelum mencetak label massal.
 
 Opsional HTTPS di LAN: gunakan sertifikat internal (mis. mkcert / CA internal), lalu set `SESSION_SECURE_COOKIE=true`.
 
@@ -121,7 +129,7 @@ php artisan up
 1. Instal **Laragon Full** (sudah berisi Apache/Nginx, PHP 8.3, MySQL, Composer). Pastikan versi PHP ≥ 8.3 dan ekstensi `gd, zip, intl, mbstring, pdo_mysql` aktif.
 2. Ekstrak aplikasi ke `C:\laragon\www\smile-it-center`.
 3. Buka *Terminal* Laragon di folder tersebut, jalankan langkah A.3 (tanpa `sudo`/`chown`).
-4. Arahkan document root ke folder `public` (Laragon: *Menu → Apache/Nginx → sites-enabled*, atau gunakan virtual host otomatis `smile-it-center.test`).
+4. Arahkan document root ke folder `public`: Laragon *Menu → Preferences → General → Document Root* = `C:\laragon\www\smile-it-center\public`, lalu *Reload*. Dengan begitu aplikasi terbuka di `http://<IP-komputer>/` dari perangkat lain (virtual host `smile-it-center.test` hanya bisa dibuka dari komputer itu sendiri, tidak dari HP). Cek IP dengan `ipconfig`, isi `APP_URL=http://<IP>` di `.env`, lalu `php artisan config:cache`. Izinkan Apache di Windows Firewall (Private network).
 5. Laragon: aktifkan *Run Laragon when Windows starts* dan *Start All automatically*.
 6. Windows Firewall: izinkan port 80 hanya dari subnet kantor/VPN (*Inbound Rules → Scope → Remote IP*).
 7. **Batas upload PHP** (wajib, bawaan PHP hanya 2 MB): Laragon *Menu → PHP → php.ini*, ubah `upload_max_filesize = 20M` dan `post_max_size = 100M`, simpan, lalu *Stop* → *Start All*.

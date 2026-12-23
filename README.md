@@ -17,7 +17,7 @@ Memusatkan administrasi IT, inventaris perangkat, dokumentasi jaringan, password
 | Maintenance | Jadwal & riwayat, checklist, tindakan, kondisi akhir, biaya, jadwal berikutnya dibuat otomatis |
 | Knowledge Base | SOP & panduan, rich text + gambar/screenshot, lampiran, kategori, tag, versi dokumen + pulihkan versi, cetak/PDF, handbook serah terima bawaan |
 | Aktivitas & Laporan | Catatan kerja harian, tindak lanjut, rekap periode, export **PDF** dan **Excel** |
-| Tiket Karyawan | Form publik `/lapor` (tanpa login) untuk karyawan melapor masalah IT, nomor tiket + PIN untuk cek status, balasan dua arah, catatan internal IT tidak terlihat pelapor |
+| Tiket Karyawan | Form publik `/lapor` (tanpa login) untuk karyawan melapor masalah IT, nomor tiket + PIN untuk cek status, balasan dua arah, catatan internal IT tidak terlihat pelapor. **Label QR per perangkat**: karyawan scan stiker di PC/monitor/printer → form lapor dengan perangkat & lokasi terisi, cukup isi nama, no. HP, dan kendala |
 | Pengaturan | Master lokasi, kategori perangkat, kategori KB, pengguna & hak akses, audit log, sampah (pulihkan data terhapus) |
 
 ## Hak akses
@@ -51,6 +51,7 @@ php artisan smileit:backup   # backup database + lampiran + .env ke satu ZIP (BA
 - [docs/INSTALASI-DEPLOYMENT.md](docs/INSTALASI-DEPLOYMENT.md) — instalasi server kantor 24/7 (Ubuntu + Nginx, atau Windows + Laragon), backup, update.
 - [docs/ANALISIS-KEBUTUHAN.md](docs/ANALISIS-KEBUTUHAN.md) — analisis kebutuhan, arsitektur, dan struktur data.
 - [docs/PANDUAN-PENGGUNA.md](docs/PANDUAN-PENGGUNA.md) — panduan singkat pemakaian harian.
+- [docs/UPGRADE-v1.2-LARAGON.md](docs/UPGRADE-v1.2-LARAGON.md) — langkah upgrade dari v1.0/v1.1 ke v1.2 di Laragon.
 - [docs/UPGRADE-v1.1-LARAGON.md](docs/UPGRADE-v1.1-LARAGON.md) — langkah upgrade dari v1.0 ke v1.1 di Laragon.
 
 ## Pengembangan lokal (ringkas)

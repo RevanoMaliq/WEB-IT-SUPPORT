@@ -72,7 +72,14 @@
                     <dl class="card-body divide-y divide-gray-100 py-2">
                         <div class="dl-row"><dt>Pelapor</dt><dd>{{ $issue->reporter }}</dd></div>
                         <div class="dl-row"><dt>Divisi</dt><dd>{{ $issue->reporter_department ?? '-' }}</dd></div>
-                        <div class="dl-row"><dt>Kontak</dt><dd>{{ $issue->reporter_contact ?? '-' }}</dd></div>
+                        <div class="dl-row"><dt>Kontak</dt><dd>
+                            @if ($issue->reporter_contact)
+                                <a href="tel:{{ $issue->reporter_contact }}" class="text-royal-600 hover:underline">{{ $issue->reporter_contact }}</a>
+                                @if ($wa = wa_link($issue->reporter_contact))
+                                    · <a href="{{ $wa }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:underline">WhatsApp ↗</a>
+                                @endif
+                            @else - @endif
+                        </dd></div>
                         <div class="dl-row"><dt>Halaman pelapor</dt><dd><a href="{{ route('tickets.show', $issue->code) }}" target="_blank" class="text-royal-600 hover:underline">Lihat ↗</a></dd></div>
                     </dl>
                     <p class="px-5 pb-4 text-xs text-gray-500">Catatan penanganan yang dicentang "Tampilkan ke pelapor" dan solusi akhir dapat dilihat pelapor.</p>

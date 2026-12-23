@@ -69,3 +69,16 @@ if (! function_exists('human_kb')) {
         return $kb >= 1024 ? rtrim(rtrim(number_format($kb / 1024, 1, ',', '.'), '0'), ',').' MB' : $kb.' KB';
     }
 }
+
+if (! function_exists('wa_link')) {
+    /** Link chat WhatsApp dari nomor HP Indonesia (08xx / 628xx / +628xx). Null bila bukan nomor HP. */
+    function wa_link(?string $phone): ?string
+    {
+        $digits = preg_replace('/\D/', '', (string) $phone);
+        if (str_starts_with($digits, '08')) {
+            $digits = '62'.substr($digits, 1);
+        }
+
+        return preg_match('/^628\d{7,12}$/', $digits) ? 'https://wa.me/'.$digits : null;
+    }
+}

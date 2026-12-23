@@ -73,6 +73,19 @@
         </div>
 
         <div class="space-y-6">
+            @can('manage')
+                <div class="card" data-test="qr-card">
+                    <div class="card-header"><h2 class="card-title">QR Lapor Kendala</h2></div>
+                    <div class="card-body flex items-center gap-4">
+                        <div class="h-28 w-28 shrink-0 rounded-lg bg-white p-1 ring-1 ring-gray-200">{!! \App\Services\QrCode::svg($device->reportUrl(), 200) !!}</div>
+                        <div class="min-w-0 space-y-2 text-sm">
+                            <p class="text-gray-600">Tempel di perangkat. Karyawan scan dengan HP → form lapor terbuka dengan perangkat ini sudah terisi.</p>
+                            <a href="{{ route('devices.labels', ['ids' => [$device->id]]) }}" target="_blank" class="btn btn-secondary btn-sm"><x-icon name="qr" class="h-4 w-4" /> Cetak Label</a>
+                            <a href="{{ $device->reportUrl() }}" target="_blank" class="block truncate font-mono text-xs text-royal-600 hover:underline">{{ $device->reportUrl() }}</a>
+                        </div>
+                    </div>
+                </div>
+            @endcan
             <div class="card overflow-hidden">
                 @if ($device->photo_path)
                     <a href="{{ route('devices.photo', $device) }}" target="_blank"><img src="{{ route('devices.photo', $device) }}" alt="Foto {{ $device->name }}" class="h-56 w-full object-cover"></a>
