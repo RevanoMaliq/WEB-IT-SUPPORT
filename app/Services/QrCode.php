@@ -16,7 +16,8 @@ class QrCode
     public static function svg(string $text, int $size = 200, int $margin = 2): string
     {
         $writer = new Writer(new ImageRenderer(new RendererStyle($size, $margin), new SvgImageBackEnd));
-        $svg = $writer->writeString($text, 'UTF-8', ErrorCorrectionLevel::M());
+        // ISO-8859-1 (URL hanya ASCII): tanpa penanda ECI, yang tidak didukung sebagian aplikasi scanner HP
+        $svg = $writer->writeString($text, 'ISO-8859-1', ErrorCorrectionLevel::M());
 
         // buang deklarasi XML agar bisa disisipkan langsung di HTML, dan buat ukurannya mengikuti CSS
         $svg = preg_replace('/^<\?xml[^>]*\?>\s*/', '', $svg);

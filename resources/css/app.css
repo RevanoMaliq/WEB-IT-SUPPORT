@@ -34,6 +34,11 @@
 
 [x-cloak] { display: none !important; }
 
+/* Isi grid boleh menyusut; tanpa ini teks/tabel panjang membuat halaman melebar di HP */
+@layer base {
+    .grid > * { min-width: 0; }
+}
+
 @layer components {
     .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-400 focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
     .btn-sm { @apply px-2.5 py-1.5 text-xs; }

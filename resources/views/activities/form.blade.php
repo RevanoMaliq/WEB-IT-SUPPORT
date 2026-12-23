@@ -12,14 +12,14 @@
             <x-form.input name="start_time" type="time" label="Jam mulai" :value="$activity->start_time ? substr($activity->start_time, 0, 5) : null" />
             <x-form.input name="end_time" type="time" label="Jam selesai" :value="$activity->end_time ? substr($activity->end_time, 0, 5) : null" />
             @can('admin')
-                <x-form.select name="user_id" label="Petugas" :options="$users" :value="$activity->user_id" required />
+                <x-form.select name="user_id" label="Petugas" :options="$users" :value="$activity->user_id" :current="$activity->user" required />
             @else
                 <input type="hidden" name="user_id" value="{{ auth()->id() }}">
                 <div><label class="form-label">Petugas</label><div class="form-input bg-gray-50">{{ auth()->user()->name }}</div></div>
             @endcan
-            <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$activity->location_id" placeholder="— Pilih —" />
-            <x-form.select name="device_id" label="Perangkat" :options="$devices" :value="$activity->device_id" placeholder="— Tidak ada —" />
-            <x-form.select name="issue_id" label="Terkait permasalahan" :options="$issues" :value="$activity->issue_id" placeholder="— Tidak ada —" class="sm:col-span-2" />
+            <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$activity->location_id" :current="$activity->location" placeholder="— Pilih —" />
+            <x-form.select name="device_id" label="Perangkat" :options="$devices" :value="$activity->device_id" :current="$activity->device" placeholder="— Tidak ada —" />
+            <x-form.select name="issue_id" label="Terkait permasalahan" :options="$issues" :value="$activity->issue_id" :current="$activity->issue" placeholder="— Tidak ada —" class="sm:col-span-2" />
             <x-form.textarea name="description" label="Uraian pekerjaan" :value="$activity->description" rows="4" class="sm:col-span-2 lg:col-span-4" />
             <div>
                 <label class="form-label">Status <span class="text-red-500">*</span></label>

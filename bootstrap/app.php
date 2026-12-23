@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureAccountUsable;
+use App\Http\Middleware\IgnoreArrayQuery;
 use App\Http\Middleware\RestrictIp;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -15,7 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(prepend: [RestrictIp::class], append: [SecurityHeaders::class]);
+        $middleware->web(prepend: [RestrictIp::class], append: [SecurityHeaders::class, IgnoreArrayQuery::class]);
+        // Spasi di awal/akhir password vault adalah bagian dari password
+        $middleware->trimStrings(except: ['secret']);
         $middleware->alias(['account' => EnsureAccountUsable::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));

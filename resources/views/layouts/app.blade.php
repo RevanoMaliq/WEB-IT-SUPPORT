@@ -29,8 +29,8 @@
 {{-- Sidebar mobile overlay --}}
 <div x-show="sidebar" x-cloak class="fixed inset-0 z-40 bg-navy-950/60 lg:hidden" @click="sidebar = false" x-transition.opacity></div>
 
-<aside class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-navy-900 transition-transform duration-200 lg:translate-x-0"
-       :class="sidebar ? 'translate-x-0' : '-translate-x-full'">
+<aside class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-navy-900 transition-transform duration-200 lg:translate-x-0"
+       :class="{ 'translate-x-0': sidebar, '-translate-x-full': ! sidebar }">
     <div class="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
         <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-royal-600 text-sm font-bold text-white">IT</div>
         <div class="leading-tight">

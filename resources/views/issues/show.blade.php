@@ -1,13 +1,16 @@
 <x-app-layout :title="$issue->code">
     <x-page-header :title="$issue->title" :subtitle="$issue->code.' · '.tgl($issue->reported_at).' · '.$issue->location->name" :back="route('issues.index')">
         <x-slot:actions>
-            @can('manage')
+            @if (! $issue->trashed() && Gate::allows('manage'))
                 <a href="{{ route('activities.create', ['issue' => $issue->id]) }}" class="btn btn-secondary"><x-icon name="clipboard" class="h-4 w-4" /> Catat Aktivitas</a>
                 <a href="{{ route('issues.edit', $issue) }}" class="btn btn-primary"><x-icon name="pencil" class="h-4 w-4" /> Edit</a>
                 <x-delete-button :action="route('issues.destroy', $issue)" />
-            @endcan
+            @endif
         </x-slot:actions>
     </x-page-header>
+    @if ($issue->trashed())
+        <div class="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">Permasalahan ini sudah dihapus dan ada di Sampah. Data hanya bisa dilihat; pulihkan dulu untuk mengubahnya.</div>
+    @endif
 
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">

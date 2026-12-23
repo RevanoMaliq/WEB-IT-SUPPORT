@@ -32,6 +32,10 @@ class ReportService
                 ->orWhereBetween('performed_date', [$from->toDateString(), $to->toDateString()]))
             ->orderBy('scheduled_date')->get();
 
+        // Hitung hanya yang benar-benar dikerjakan di periode ini, agar biaya tidak terhitung di dua laporan bulan
+        $maintDone = $maintenances->where('status', 'selesai')
+            ->filter(fn ($m) => ($m->performed_date ?? $m->scheduled_date)->between($from, $to->copy()->endOfDay()));
+
         $followUps = $loc(Activity::with(['user', 'location']))->where('status', 'berlanjut')
             ->when($userId, fn ($q) => $q->where('user_id', $userId))
             ->whereDate('date', '<=', $to->toDateString())->latest('date')->get();
@@ -47,11 +51,11 @@ class ReportService
                 'activities' => $activities->count(),
                 'activity_minutes' => $activities->sum(fn ($a) => $a->durationMinutes() ?? 0),
                 'issues_new' => $issues->filter(fn ($i) => $i->reported_at->between($from, $to->copy()->endOfDay()))->count(),
-                'issues_resolved' => $issues->whereIn('status', ['resolved', 'closed'])->count(),
+                'issues_resolved' => $issues->filter(fn ($i) => $i->resolved_at?->between($from, $to->copy()->endOfDay()))->count(),
                 'issues_open' => $issues->whereIn('status', Issue::ACTIVE_STATUSES)->count(),
-                'maint_done' => $maintenances->where('status', 'selesai')->count(),
+                'maint_done' => $maintDone->count(),
                 'maint_planned' => $maintenances->where('status', 'dijadwalkan')->count(),
-                'maint_cost' => (float) $maintenances->where('status', 'selesai')->sum('cost'),
+                'maint_cost' => (float) $maintDone->sum('cost'),
                 'follow_ups' => $followUps->count(),
             ],
             'byCategory' => $activities->groupBy('category')->map->count()->sortDesc(),

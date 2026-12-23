@@ -12,9 +12,9 @@
             <div class="card-body grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <x-form.input name="title" label="Judul kegiatan" :value="$m->title" required class="sm:col-span-2" placeholder="cth. Maintenance bulanan server" />
                 <x-form.select name="type" label="Jenis" :options="config('smileit.maintenance_types')" :value="$m->type" required />
-                <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$m->location_id" placeholder="— Pilih —" required />
-                <x-form.select name="device_id" label="Perangkat" :options="$devices" :value="$m->device_id" placeholder="— Umum / banyak perangkat —" />
-                <x-form.select name="technician_id" label="Teknisi" :options="$users" :value="$m->technician_id" placeholder="— Pilih —" />
+                <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$m->location_id" :current="$m->location" placeholder="— Pilih —" required />
+                <x-form.select name="device_id" label="Perangkat" :options="$devices" :value="$m->device_id" :current="$m->device" placeholder="— Umum / banyak perangkat —" />
+                <x-form.select name="technician_id" label="Teknisi" :options="$users" :value="$m->technician_id" :current="$m->technician" placeholder="— Pilih —" />
                 <x-form.input name="scheduled_date" type="date" label="Tanggal jadwal" :value="$m->scheduled_date" required />
                 <div>
                     <label class="form-label">Status <span class="text-red-500">*</span></label>

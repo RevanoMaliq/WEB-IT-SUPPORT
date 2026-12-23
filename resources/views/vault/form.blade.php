@@ -6,7 +6,7 @@
         <div class="card-body grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <x-form.input name="name" label="Nama sistem / perangkat" :value="$entry->name" required class="sm:col-span-2" placeholder="cth. MikroTik CCR Ngagel" />
             <x-form.select name="category" label="Kategori" :options="config('smileit.vault_categories')" :value="$entry->category" required />
-            <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$entry->location_id" placeholder="— Umum —" />
+            <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$entry->location_id" :current="$entry->location" placeholder="— Umum —" />
             <x-form.input name="access_url" label="URL / IP akses" :value="$entry->access_url" placeholder="https://192.168.1.1 atau winbox 10.0.0.1:8291" class="sm:col-span-2" />
             <x-form.input name="username" label="Username" :value="$entry->username" autocomplete="off" />
             <div>

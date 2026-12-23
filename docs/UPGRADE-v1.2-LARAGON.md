@@ -2,6 +2,26 @@
 
 Untuk instalasi v1.0 atau v1.1 yang sudah berjalan di `C:\laragon\www\smile-it-center`. Perkiraan waktu: 10–15 menit. Data lama (inventaris, vault, lampiran) tetap aman.
 
+## Server yang memakai Git (cara singkat)
+Bila aplikasi di server dipasang dengan `git clone`, abaikan langkah 1–4 di bawah. Jalankan ini satu per satu di Terminal Laragon:
+```bat
+cd C:\laragon\www\smile-it-center
+php artisan smileit:backup
+php artisan down
+git pull
+composer install --no-dev --optimize-autoloader
+npm ci
+npm run build
+php artisan migrate --force
+php artisan optimize:clear
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan smileit:check
+php artisan up
+```
+Jangan lewati `composer install` (library QR) dan `npm run build` (tampilan); keduanya tidak ikut di Git. Jika satu perintah gagal, berhenti dan catat pesannya sebelum lanjut.
+
 ## 0. Yang berubah
 **v1.2**
 - **Label QR per perangkat:** cetak stiker QR dari *Inventaris → Cetak Label QR*. Karyawan scan dengan HP → form lapor terbuka tanpa login, perangkat & lokasi sudah terisi.
@@ -30,7 +50,7 @@ php artisan down
 ```
 
 ## 3. Salin file versi baru
-1. Ekstrak `smile-it-center-v1.1-lengkap.zip` ke folder sementara, mis. `C:\temp\v12`.
+1. Ekstrak `smile-it-center-v1.2-lengkap.zip` ke folder sementara, mis. `C:\temp\v12`.
 2. Salin **semua isi** `C:\temp\v12\smile-it-center\` ke `C:\laragon\www\smile-it-center\` dan pilih *Replace*, **KECUALI**:
    - file `.env` (jangan ditimpa — berisi APP_KEY & VAULT_KEY),
    - folder `storage\` (berisi lampiran & log).

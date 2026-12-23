@@ -8,15 +8,15 @@
             <div class="card-body grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <x-form.input name="title" label="Judul singkat" :value="$issue->title" required class="sm:col-span-2" placeholder="cth. Printer Epson L3110 paper jam" />
                 <x-form.input name="reported_at" type="date" label="Tanggal" :value="$issue->reported_at" required />
-                <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$issue->location_id" placeholder="— Pilih —" required />
-                <x-form.select name="device_id" label="Perangkat (opsional)" :options="$devices" :value="$issue->device_id" placeholder="— Tidak terkait perangkat —" />
+                <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$issue->location_id" :current="$issue->location" placeholder="— Pilih —" required />
+                <x-form.select name="device_id" label="Perangkat (opsional)" :options="$devices" :value="$issue->device_id" :current="$issue->device" placeholder="— Tidak terkait perangkat —" />
                 <x-form.select name="category" label="Kategori" :options="config('smileit.issue_categories')" :value="$issue->category" required />
                 <x-form.input name="reporter" label="Pelapor" :value="$issue->reporter" placeholder="Nama pelapor" />
                 <x-form.input name="reporter_department" label="Divisi pelapor" :value="$issue->reporter_department" />
                 <x-form.input name="reporter_contact" label="Kontak pelapor" :value="$issue->reporter_contact" placeholder="No. HP / ekstensi" />
                 <x-form.select name="priority" label="Prioritas" :options="config('smileit.issue_priorities')" :value="$issue->priority" required />
                 <x-form.select name="status" label="Status" :options="config('smileit.issue_statuses')" :value="$issue->status" required />
-                <x-form.select name="handled_by" label="PIC / Ditangani oleh" :options="$users" :value="$issue->handled_by" placeholder="— Belum ditentukan —" />
+                <x-form.select name="handled_by" label="PIC / Ditangani oleh" :options="$users" :value="$issue->handled_by" :current="$issue->handler" placeholder="— Belum ditentukan —" />
             </div>
         </div>
         <div class="card">

@@ -6,8 +6,8 @@
         <div class="card-body grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <x-form.input name="title" label="Judul" :value="$doc->title" required class="sm:col-span-2" placeholder="cth. Topologi Jaringan Kantor Ngagel 2026" />
             <x-form.select name="type" label="Jenis dokumen" :options="config('smileit.network_doc_types')" :value="$doc->type" required />
-            <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$doc->location_id" placeholder="— Semua / umum —" />
-            <x-form.select name="device_id" label="Perangkat" :options="$devices" :value="$doc->device_id" placeholder="— Tidak spesifik —" />
+            <x-form.select name="location_id" label="Lokasi" :options="$locations" :value="$doc->location_id" :current="$doc->location" placeholder="— Semua / umum —" />
+            <x-form.select name="device_id" label="Perangkat" :options="$devices" :value="$doc->device_id" :current="$doc->device" placeholder="— Tidak spesifik —" />
             <div class="grid grid-cols-2 gap-3">
                 <x-form.input name="version" label="Versi" :value="$doc->version" placeholder="v1.0" />
                 <x-form.input name="document_date" type="date" label="Tanggal" :value="$doc->document_date" />

@@ -5,11 +5,11 @@ $tones = [
     'amber' => 'bg-amber-50 text-amber-600', 'emerald' => 'bg-emerald-50 text-emerald-600',
 ];
 @endphp
-<{{ $href ? 'a href='.$href : 'div' }} class="card flex items-center gap-4 p-4 transition {{ $href ? 'hover:ring-royal-300' : '' }}">
-    <div class="rounded-lg p-2.5 {{ $tones[$tone] ?? $tones['royal'] }}"><x-icon :name="$icon" class="h-6 w-6" /></div>
+<{{ $href ? 'a href='.$href : 'div' }} class="card flex items-center gap-3 p-3 transition sm:gap-4 sm:p-4 {{ $href ? 'hover:ring-royal-300' : '' }}">
+    <div class="shrink-0 rounded-lg p-2 sm:p-2.5 {{ $tones[$tone] ?? $tones['royal'] }}"><x-icon :name="$icon" class="h-6 w-6" /></div>
     <div class="min-w-0">
         <div class="text-2xl font-semibold text-navy-900">{{ $value }}</div>
-        <div class="truncate text-xs text-gray-500">{{ $label }}</div>
-        @if ($note)<div class="text-xs font-medium text-red-600">{{ $note }}</div>@endif
+        <div class="break-words text-xs leading-tight text-gray-500">{{ $label }}</div>
+        @if ($note)<div class="break-words text-xs font-medium text-red-600">{{ $note }}</div>@endif
     </div>
 </{{ $href ? 'a' : 'div' }}>

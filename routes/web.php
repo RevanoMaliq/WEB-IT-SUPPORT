@@ -51,14 +51,14 @@ Route::middleware(['auth', 'account'])->group(function () {
 
     // Inventaris
     Route::get('/inventaris/label-qr', [DeviceController::class, 'labels'])->name('devices.labels');
-    Route::get('/inventaris/{device}/foto', [DeviceController::class, 'photo'])->name('devices.photo');
+    Route::get('/inventaris/{device}/foto', [DeviceController::class, 'photo'])->withTrashed()->name('devices.photo');
     Route::post('/inventaris/{device}/riwayat', [DeviceController::class, 'storeHistory'])->name('devices.history.store');
     Route::delete('/inventaris/{device}/riwayat/{history}', [DeviceController::class, 'destroyHistory'])->name('devices.history.destroy');
-    Route::resource('inventaris', DeviceController::class)->parameters(['inventaris' => 'device'])->names('devices');
+    Route::resource('inventaris', DeviceController::class)->parameters(['inventaris' => 'device'])->names('devices')->withTrashed(['show']);
 
     // Permasalahan & solusi
     Route::post('/permasalahan/{issue}/update', [IssueController::class, 'storeUpdate'])->name('issues.updates.store');
-    Route::resource('permasalahan', IssueController::class)->parameters(['permasalahan' => 'issue'])->names('issues');
+    Route::resource('permasalahan', IssueController::class)->parameters(['permasalahan' => 'issue'])->names('issues')->withTrashed(['show']);
 
     // Dokumentasi jaringan
     Route::prefix('jaringan')->name('network.')->group(function () {

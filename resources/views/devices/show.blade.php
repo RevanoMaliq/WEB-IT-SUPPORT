@@ -1,14 +1,17 @@
 <x-app-layout :title="$device->asset_code">
     <x-page-header :title="$device->name" :subtitle="$device->asset_code.' · '.$device->category->name.' · '.$device->location->name" :back="route('devices.index')">
         <x-slot:actions>
-            @can('manage')
+            @if (! $device->trashed() && Gate::allows('manage'))
                 <a href="{{ route('issues.create', ['device' => $device->id]) }}" class="btn btn-secondary"><x-icon name="bug" class="h-4 w-4" /> Catat Masalah</a>
                 <a href="{{ route('maintenances.create', ['device' => $device->id]) }}" class="btn btn-secondary"><x-icon name="wrench" class="h-4 w-4" /> Maintenance</a>
                 <a href="{{ route('devices.edit', $device) }}" class="btn btn-primary"><x-icon name="pencil" class="h-4 w-4" /> Edit</a>
                 <x-delete-button :action="route('devices.destroy', $device)" />
-            @endcan
+            @endif
         </x-slot:actions>
     </x-page-header>
+    @if ($device->trashed())
+        <div class="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">Perangkat ini sudah dihapus dan ada di Sampah. Data hanya bisa dilihat; pulihkan dulu untuk mengubahnya.</div>
+    @endif
 
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
@@ -73,7 +76,7 @@
         </div>
 
         <div class="space-y-6">
-            @can('manage')
+            @if (! $device->trashed() && Gate::allows('manage'))
                 <div class="card" data-test="qr-card">
                     <div class="card-header"><h2 class="card-title">QR Lapor Kendala</h2></div>
                     <div class="card-body flex items-center gap-4">
@@ -85,7 +88,7 @@
                         </div>
                     </div>
                 </div>
-            @endcan
+            @endif
             <div class="card overflow-hidden">
                 @if ($device->photo_path)
                     <a href="{{ route('devices.photo', $device) }}" target="_blank"><img src="{{ route('devices.photo', $device) }}" alt="Foto {{ $device->name }}" class="h-56 w-full object-cover"></a>
