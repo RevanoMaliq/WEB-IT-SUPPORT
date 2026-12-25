@@ -14,22 +14,25 @@ class ReportService
     public function build(Carbon $from, Carbon $to, ?int $locationId = null, ?int $userId = null): array
     {
         $loc = fn ($q) => $q->when($locationId, fn ($q) => $q->where('location_id', $locationId));
+        // Batas akhir sampai 23:59:59 agar kolom tanggal yang tersimpan dengan jam (SQLite di demo online)
+        // tetap terhitung pada hari terakhir periode. Di MySQL hasilnya sama.
+        $range = [$from->toDateString(), $to->toDateString().' 23:59:59'];
 
         $activities = $loc(Activity::with(['user', 'location', 'issue']))
             ->when($userId, fn ($q) => $q->where('user_id', $userId))
-            ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
+            ->whereBetween('date', $range)
             ->orderBy('date')->orderBy('start_time')->get();
 
         $issues = $loc(Issue::with(['location', 'device', 'handler']))
             ->when($userId, fn ($q) => $q->where('handled_by', $userId))
-            ->where(fn ($q) => $q->whereBetween('reported_at', [$from->toDateString(), $to->toDateString()])
+            ->where(fn ($q) => $q->whereBetween('reported_at', $range)
                 ->orWhereBetween('resolved_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]))
             ->orderBy('reported_at')->get();
 
         $maintenances = $loc(Maintenance::with(['location', 'device', 'technician']))
             ->when($userId, fn ($q) => $q->where('technician_id', $userId))
-            ->where(fn ($q) => $q->whereBetween('scheduled_date', [$from->toDateString(), $to->toDateString()])
-                ->orWhereBetween('performed_date', [$from->toDateString(), $to->toDateString()]))
+            ->where(fn ($q) => $q->whereBetween('scheduled_date', $range)
+                ->orWhereBetween('performed_date', $range))
             ->orderBy('scheduled_date')->get();
 
         // Hitung hanya yang benar-benar dikerjakan di periode ini, agar biaya tidak terhitung di dua laporan bulan

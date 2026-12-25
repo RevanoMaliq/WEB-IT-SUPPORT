@@ -29,8 +29,8 @@
                     <thead><tr><th>Kode / Tanggal</th><th>Permasalahan</th><th>Lokasi / Perangkat</th><th>Prioritas</th><th>Status</th><th>PIC</th></tr></thead>
                     <tbody>
                     @foreach ($issues as $i)
-                        <tr class="cursor-pointer" onclick="window.location='{{ route('issues.show', $i) }}'">
-                            <td class="whitespace-nowrap"><div class="font-mono text-xs font-semibold text-navy-800">{{ $i->code }}</div><div class="text-xs text-gray-500">{{ tgl($i->reported_at) }}</div></td>
+                        <tr class="relative cursor-pointer">
+                            <td class="whitespace-nowrap"><a href="{{ route('issues.show', $i) }}" class="block rounded after:absolute after:inset-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500"><div class="font-mono text-xs font-semibold text-navy-800">{{ $i->code }}</div><div class="text-xs text-gray-500">{{ tgl($i->reported_at) }}</div></a></td>
                             <td class="max-w-md"><div class="font-medium text-navy-900">@if ($i->isTicket())<span class="badge mr-1 bg-royal-100 text-royal-800">Tiket</span>@endif{{ $i->title }}</div><div class="line-clamp-1 text-xs text-gray-500">{{ $i->solution ? 'Solusi: '.$i->solution : $i->problem }}</div></td>
                             <td><div>{{ $i->location->name }}</div><div class="text-xs text-gray-500">{{ $i->device?->name ?? $i->categoryLabel() }}</div></td>
                             <td><x-badge :value="$i->priority" :label="$i->priorityLabel()" /></td>
