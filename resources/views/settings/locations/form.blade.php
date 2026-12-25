@@ -15,6 +15,6 @@
             <x-form.textarea name="notes" label="Catatan" :value="$location->notes" />
             <x-form.checkbox name="is_active" label="Lokasi aktif" :checked="$location->is_active" />
         </div>
-        <div class="flex justify-end gap-2 border-t border-gray-100 px-5 py-3"><a href="{{ route('settings.locations.index') }}" class="btn btn-secondary">Batal</a><button class="btn btn-primary">Simpan</button></div>
+        <div class="flex justify-end gap-2 border-t border-line px-5 py-3"><a href="{{ route('settings.locations.index') }}" class="btn btn-secondary">Batal</a><button class="btn btn-primary">Simpan</button></div>
     </form>
 </x-app-layout>

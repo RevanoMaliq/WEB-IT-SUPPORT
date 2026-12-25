@@ -15,17 +15,17 @@
                 @if ($article->summary)<p class="mb-5 border-l-4 border-royal-400 pl-3 text-sm italic text-gray-600">{{ $article->summary }}</p>@endif
                 <div class="prose-content">{!! $article->body !!}</div>
                 @if ($article->attachments->isNotEmpty())
-                    <div class="mt-8 border-t border-gray-100 pt-4"><h3 class="mb-2 text-sm font-semibold text-navy-800">Lampiran</h3><x-attachment-list :items="$article->attachments" /></div>
+                    <div class="mt-8 border-t border-line pt-4"><h3 class="mb-2 text-sm font-semibold text-navy-800">Lampiran</h3><x-attachment-list :items="$article->attachments" /></div>
                 @endif
             </div>
         </article>
         <aside class="space-y-6">
             @if ($article->tagList())
-                <div class="card card-body"><div class="mb-2 text-xs font-semibold uppercase text-gray-400">Tag</div><div class="flex flex-wrap gap-1.5">@foreach ($article->tagList() as $t)<a href="{{ route('kb.index', ['tag' => $t]) }}" class="badge bg-royal-50 text-royal-700 hover:bg-royal-100">#{{ $t }}</a>@endforeach</div></div>
+                <div class="card card-body"><div class="mb-2 text-xs font-semibold text-gray-400">Tag</div><div class="flex flex-wrap gap-1.5">@foreach ($article->tagList() as $t)<a href="{{ route('kb.index', ['tag' => $t]) }}" class="badge bg-royal-50 text-royal-700 hover:bg-royal-100">#{{ $t }}</a>@endforeach</div></div>
             @endif
             <div class="card">
                 <div class="card-header"><h2 class="card-title">Riwayat Versi</h2></div>
-                <ul class="max-h-80 divide-y divide-gray-50 overflow-y-auto">
+                <ul class="max-h-80 divide-y divide-line overflow-y-auto">
                     @foreach ($versions as $v)
                         <li class="px-4 py-2.5 text-sm">
                             <div class="flex items-center justify-between">
@@ -41,7 +41,7 @@
             @if ($related->isNotEmpty())
                 <div class="card">
                     <div class="card-header"><h2 class="card-title">Artikel Terkait</h2></div>
-                    @foreach ($related as $r)<a href="{{ route('kb.show', $r) }}" class="block border-b border-gray-50 px-4 py-2 text-sm text-navy-800 last:border-0 hover:bg-gray-50">{{ $r->title }}</a>@endforeach
+                    @foreach ($related as $r)<a href="{{ route('kb.show', $r) }}" class="block border-b border-line px-4 py-2 text-sm text-navy-800 last:border-0 hover:bg-gray-50">{{ $r->title }}</a>@endforeach
                 </div>
             @endif
             <x-meta :model="$article" />

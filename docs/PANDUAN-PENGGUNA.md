@@ -5,7 +5,7 @@
 2. Masuk dengan email & password dari Administrator IT. Akun baru wajib mengganti password saat login pertama.
 
 ## Rutinitas harian IT Support
-1. **Dashboard** – cek masalah aktif, maintenance jatuh tempo/terlambat. Klik tombol lokasi untuk memfilter.
+1. **Dashboard** – kalimat paling atas menyebutkan apa yang perlu dikerjakan dulu. Klik nama lokasi untuk memfilter (klik lagi untuk kembali ke semua lokasi). Satu kotak kecil = satu perangkat; klik kotaknya untuk melihat ringkasan tanpa pindah halaman.
 2. **Permasalahan** – setiap laporan gangguan: *Catat Permasalahan* → isi gejala → tambahkan *catatan penanganan* selama proses → isi *Penyebab* & *Solusi* → status *Selesai*. Gunakan pencarian untuk menemukan solusi kasus lama.
 3. **Aktivitas Harian** – catat semua pekerjaan sebelum pulang. Status *Berlanjut* wajib diisi tindak lanjut.
 

@@ -38,7 +38,7 @@
                 </table>
             </div>
             {{-- Kartu mobile --}}
-            <div class="divide-y divide-gray-100 md:hidden">
+            <div class="divide-y divide-line md:hidden">
                 @foreach ($devices as $d)
                     <a href="{{ route('devices.show', $d) }}" class="block px-4 py-3">
                         <div class="flex items-start justify-between gap-2">

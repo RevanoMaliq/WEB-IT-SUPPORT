@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav class="flex items-center justify-between gap-3 border-t border-gray-100 px-4 py-3 text-sm">
+    <nav class="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm">
         <div class="text-gray-500">Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }}</div>
         <div class="flex items-center gap-1">
             @if ($paginator->onFirstPage())
@@ -30,6 +30,6 @@
     </nav>
 @else
     @if ($paginator->total() > 0)
-        <div class="border-t border-gray-100 px-4 py-3 text-sm text-gray-500">Total {{ $paginator->total() }} data</div>
+        <div class="border-t border-line px-4 py-3 text-sm text-gray-500">Total {{ $paginator->total() }} data</div>
     @endif
 @endif

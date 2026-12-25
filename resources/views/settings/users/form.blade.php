@@ -17,6 +17,6 @@
             <x-form.checkbox name="must_change_password" label="Wajib ganti password saat login" :checked="$user->must_change_password" />
             @if ($user->id === auth()->id())<input type="hidden" name="role" value="{{ $user->role }}"><p class="text-xs text-gray-500 sm:col-span-2">Anda tidak dapat mengubah role atau menonaktifkan akun sendiri.</p>@endif
         </div>
-        <div class="flex justify-end gap-2 border-t border-gray-100 px-5 py-3"><a href="{{ route('settings.users.index') }}" class="btn btn-secondary">Batal</a><button class="btn btn-primary">Simpan</button></div>
+        <div class="flex justify-end gap-2 border-t border-line px-5 py-3"><a href="{{ route('settings.users.index') }}" class="btn btn-secondary">Batal</a><button class="btn btn-primary">Simpan</button></div>
     </form>
 </x-app-layout>

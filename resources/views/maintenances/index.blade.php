@@ -4,7 +4,7 @@
             @can('manage')<a href="{{ route('maintenances.create') }}" class="btn btn-primary"><x-icon name="plus" class="h-4 w-4" /> Jadwalkan Maintenance</a>@endcan
         </x-slot:actions>
     </x-page-header>
-    <div class="mb-3 flex gap-1 overflow-x-auto border-b border-gray-200">
+    <div class="mb-3 flex gap-1 overflow-x-auto border-b border-line">
         @foreach (['' => 'Semua', 'dijadwalkan' => 'Dijadwalkan', 'terlambat' => 'Terlambat', 'selesai' => 'Selesai', 'ditunda' => 'Ditunda'] as $k => $v)
             <a href="{{ route('maintenances.index', array_merge(request()->except('page', 'status'), $k ? ['status' => $k] : [])) }}" class="tab {{ (string) request('status') === $k ? 'active' : '' }}">{{ $v }}</a>
         @endforeach

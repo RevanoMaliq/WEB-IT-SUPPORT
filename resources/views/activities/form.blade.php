@@ -27,7 +27,7 @@
             </div>
             <x-form.textarea name="follow_up" label="Tindak lanjut" :value="$activity->follow_up" rows="2" class="sm:col-span-2 lg:col-span-3" hint="Wajib diisi bila status Berlanjut." />
         </div>
-        <div class="flex justify-end gap-2 border-t border-gray-100 px-5 py-3">
+        <div class="flex justify-end gap-2 border-t border-line px-5 py-3">
             <a href="{{ route('activities.index') }}" class="btn btn-secondary">Batal</a>
             <button class="btn btn-primary">Simpan</button>
         </div>

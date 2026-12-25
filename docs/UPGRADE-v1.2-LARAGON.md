@@ -23,6 +23,13 @@ php artisan up
 Jangan lewati `composer install` (library QR) dan `npm run build` (tampilan); keduanya tidak ikut di Git. Jika satu perintah gagal, berhenti dan catat pesannya sebelum lanjut.
 
 ## 0. Yang berubah
+**Tampilan baru** (fungsi, data, dan alamat halaman tetap sama; tidak ada perubahan database)
+- Mode gelap sebagai bawaan. Tombol matahari/bulan di kanan atas mengganti ke mode terang; pilihan diingat di browser masing-masing.
+- Lima menu utama langsung terlihat, sisanya di *Menu lainnya*. Di HP ada menu bawah.
+- Dashboard: peta perangkat per lokasi dan masalah aktif menurut status. Tombol *Catat* di kanan atas untuk mencatat masalah, aktivitas, maintenance, atau perangkat baru.
+- Kolom cari: tekan `/` lalu ketik nama menu atau kata yang dicari.
+- Form lapor karyawan dibagi tiga langkah; isiannya tidak berubah.
+
 **v1.2**
 - **Label QR per perangkat:** cetak stiker QR dari *Inventaris → Cetak Label QR*. Karyawan scan dengan HP → form lapor terbuka tanpa login, perangkat & lokasi sudah terisi.
 - Form lapor dipersingkat: wajib **nama + No. HP/WA** (divalidasi), divisi & judul opsional. Nama/HP diingat di HP karyawan.

@@ -9,6 +9,6 @@
             <x-form.input name="sort_order" type="number" min="0" label="Urutan" :value="$category->sort_order" />
             <x-form.textarea name="description" label="Keterangan" :value="$category->description" class="sm:col-span-3" />
         </div>
-        <div class="flex justify-end gap-2 border-t border-gray-100 px-5 py-3"><a href="{{ route('settings.kb-categories.index') }}" class="btn btn-secondary">Batal</a><button class="btn btn-primary">Simpan</button></div>
+        <div class="flex justify-end gap-2 border-t border-line px-5 py-3"><a href="{{ route('settings.kb-categories.index') }}" class="btn btn-secondary">Batal</a><button class="btn btn-primary">Simpan</button></div>
     </form>
 </x-app-layout>

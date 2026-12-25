@@ -14,10 +14,10 @@
         <div class="space-y-6 lg:col-span-2">
             <div class="card">
                 <div class="card-header"><h2 class="card-title">Checklist Pemeriksaan</h2><span class="text-xs text-gray-500">{{ $m->checklistProgress() }}</span></div>
-                <ul class="divide-y divide-gray-50">
+                <ul class="divide-y divide-line">
                     @forelse ($m->checklist ?? [] as $item)
                         <li class="flex items-start gap-3 px-5 py-2.5 text-sm">
-                            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded {{ $item['done'] ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-300' }}"><x-icon name="check" class="h-3.5 w-3.5" /></span>
+                            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded {{ $item['done'] ? 'bg-emerald-600 text-on-accent' : 'bg-gray-100 text-gray-300' }}"><x-icon name="check" class="h-3.5 w-3.5" /></span>
                             <div><div class="{{ $item['done'] ? 'text-gray-800' : 'text-gray-500' }}">{{ $item['label'] }}</div>@if (! empty($item['note']))<div class="text-xs text-gray-500">{{ $item['note'] }}</div>@endif</div>
                         </li>
                     @empty
@@ -27,8 +27,8 @@
             </div>
             <div class="card">
                 <div class="card-body space-y-4">
-                    <div><h3 class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">Tindakan</h3><div class="whitespace-pre-line text-sm">{{ $m->actions ?: '-' }}</div></div>
-                    <div><h3 class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">Catatan</h3><div class="whitespace-pre-line text-sm">{{ $m->notes ?: '-' }}</div></div>
+                    <div><h3 class="mb-1 text-xs font-semibold text-gray-500">Tindakan</h3><div class="whitespace-pre-line text-sm">{{ $m->actions ?: '-' }}</div></div>
+                    <div><h3 class="mb-1 text-xs font-semibold text-gray-500">Catatan</h3><div class="whitespace-pre-line text-sm">{{ $m->notes ?: '-' }}</div></div>
                 </div>
             </div>
             <div class="card">
@@ -39,7 +39,7 @@
         <div class="space-y-6">
             <div class="card">
                 <div class="card-body">
-                    <dl class="divide-y divide-gray-100">
+                    <dl class="divide-y divide-line">
                         <div class="dl-row"><dt>Status</dt><dd>@if ($m->isOverdue())<x-badge value="kritis" label="Terlambat" />@else<x-badge :value="$m->status" :label="$m->statusLabel()" />@endif</dd></div>
                         <div class="dl-row"><dt>Jadwal</dt><dd>{{ tgl($m->scheduled_date) }}</dd></div>
                         <div class="dl-row"><dt>Dilaksanakan</dt><dd>{{ tgl($m->performed_date) }}</dd></div>

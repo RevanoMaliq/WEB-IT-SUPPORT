@@ -32,7 +32,7 @@
                 <x-form.checkbox name="clear_secret_notes" label="Hapus catatan rahasia yang tersimpan" />
             @endif
         </div>
-        <div class="flex justify-end gap-2 border-t border-gray-100 px-5 py-3">
+        <div class="flex justify-end gap-2 border-t border-line px-5 py-3">
             <a href="{{ route('vault.index') }}" class="btn btn-secondary">Batal</a>
             <button class="btn btn-primary">Simpan Terenkripsi</button>
         </div>

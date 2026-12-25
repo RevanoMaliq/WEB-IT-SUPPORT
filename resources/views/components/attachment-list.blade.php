@@ -10,11 +10,11 @@
                     <a href="{{ route('attachments.show', [$a, 'inline' => 1]) }}" target="_blank">
                         <img src="{{ route('attachments.show', [$a, 'inline' => 1]) }}" alt="{{ $a->original_name }}" class="h-28 w-full object-cover" loading="lazy">
                     </a>
-                    <div class="truncate bg-white px-2 py-1 text-xs text-gray-600">{{ $a->original_name }}</div>
+                    <div class="truncate bg-panel px-2 py-1 text-xs text-gray-600">{{ $a->original_name }}</div>
                     @can('manage')
                         <form method="POST" action="{{ route('attachments.destroy', $a) }}" data-confirm="Hapus lampiran ini?" class="absolute right-1 top-1 hidden group-hover:block">
                             @csrf @method('DELETE')
-                            <button class="rounded bg-white/90 p-1 text-red-600 shadow" title="Hapus"><x-icon name="trash" class="h-4 w-4" /></button>
+                            <button class="rounded bg-panel p-1 text-red-600 shadow" title="Hapus"><x-icon name="trash" class="h-4 w-4" /></button>
                         </form>
                     @endcan
                 </div>
@@ -22,7 +22,7 @@
         </div>
     @endif
     @if ($files->isNotEmpty())
-        <ul class="divide-y divide-gray-100 rounded-lg ring-1 ring-gray-200">
+        <ul class="divide-y divide-line rounded-lg ring-1 ring-gray-200">
             @foreach ($files as $a)
                 <li class="flex items-center gap-3 px-3 py-2 text-sm">
                     <x-icon name="paperclip" class="h-4 w-4 shrink-0 text-gray-400" />

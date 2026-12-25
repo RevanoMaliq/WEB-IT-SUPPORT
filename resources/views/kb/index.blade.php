@@ -6,10 +6,10 @@
     </x-page-header>
     <div class="grid gap-6 lg:grid-cols-4">
         <aside class="lg:col-span-1">
-            <div class="card p-2">
-                <a href="{{ route('kb.index') }}" class="flex justify-between rounded-lg px-3 py-2 text-sm {{ ! request('category') ? 'bg-royal-50 font-medium text-royal-700' : 'text-gray-700 hover:bg-gray-50' }}"><span>Semua artikel</span></a>
+            <div class="card side-nav">
+                <a href="{{ route('kb.index') }}" class="side-link {{ ! request('category') ? 'active' : '' }}"><span>Semua artikel</span></a>
                 @foreach ($categories as $c)
-                    <a href="{{ route('kb.index', ['category' => $c->id]) }}" class="flex justify-between rounded-lg px-3 py-2 text-sm {{ (string) request('category') === (string) $c->id ? 'bg-royal-50 font-medium text-royal-700' : 'text-gray-700 hover:bg-gray-50' }}">
+                    <a href="{{ route('kb.index', ['category' => $c->id]) }}" class="side-link {{ (string) request('category') === (string) $c->id ? 'active' : '' }}">
                         <span class="truncate">{{ $c->name }}</span><span class="text-xs text-gray-400">{{ $c->articles_count }}</span>
                     </a>
                 @endforeach
@@ -30,7 +30,7 @@
             @if (request('tag'))<div class="mb-3 text-sm">Tag: <span class="badge bg-royal-50 text-royal-700">{{ request('tag') }}</span> <a href="{{ route('kb.index') }}" class="text-xs text-gray-500 hover:underline">hapus</a></div>@endif
             <div class="space-y-3">
                 @forelse ($articles as $a)
-                    <a href="{{ route('kb.show', $a) }}" class="card block p-4 transition hover:ring-royal-300">
+                    <a href="{{ route('kb.show', $a) }}" class="card block p-4 transition hover:ring-royal-400">
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
                                 <div class="mb-0.5 flex items-center gap-2 text-xs text-royal-600">

@@ -3,8 +3,8 @@
         <div class="mb-5 rounded-xl bg-emerald-50 p-5 ring-1 ring-emerald-200">
             <div class="text-sm font-semibold text-emerald-800">Tiket berhasil dikirim ke IT Support.</div>
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                <div class="rounded-lg bg-white p-3 ring-1 ring-emerald-100"><div class="text-xs text-gray-500">Nomor tiket</div><div class="font-mono text-lg font-bold text-navy-900">{{ $issue->code }}</div></div>
-                <div class="rounded-lg bg-white p-3 ring-1 ring-emerald-100"><div class="text-xs text-gray-500">PIN untuk cek status</div><div class="font-mono text-lg font-bold tracking-widest text-navy-900">{{ $pin }}</div></div>
+                <div class="rounded-lg bg-panel p-3 ring-1 ring-emerald-100"><div class="text-xs text-gray-500">Nomor tiket</div><div class="font-mono text-lg font-bold text-navy-900">{{ $issue->code }}</div></div>
+                <div class="rounded-lg bg-panel p-3 ring-1 ring-emerald-100"><div class="text-xs text-gray-500">PIN untuk cek status</div><div class="font-mono text-lg font-bold tracking-widest text-navy-900">{{ $pin }}</div></div>
             </div>
             <p class="mt-3 text-xs text-emerald-800">Catat atau foto nomor tiket &amp; PIN ini. PIN hanya ditampilkan sekali.</p>
         </div>
@@ -28,7 +28,7 @@
             <div class="dl-row"><dt>Ditangani</dt><dd>{{ $issue->handler?->name ?? 'Menunggu petugas' }}</dd></div>
             <div class="mt-3 sm:col-span-2"><div class="mb-1 text-gray-500">Masalah</div><div class="whitespace-pre-line">{{ $issue->problem }}</div></div>
             @if (in_array($issue->status, ['resolved', 'closed']) && $issue->solution)
-                <div class="mt-3 rounded-lg bg-emerald-50 p-3 ring-1 ring-emerald-100 sm:col-span-2"><div class="mb-1 text-xs font-semibold uppercase text-emerald-700">Penyelesaian</div><div class="whitespace-pre-line">{{ $issue->solution }}</div></div>
+                <div class="mt-3 rounded-lg bg-emerald-50 p-3 ring-1 ring-emerald-100 sm:col-span-2"><div class="mb-1 text-xs font-semibold text-emerald-700">Penyelesaian</div><div class="whitespace-pre-line">{{ $issue->solution }}</div></div>
             @endif
         </div>
     </div>
@@ -46,7 +46,7 @@
             @endforeach
         </ol>
         @if ($issue->status !== 'closed')
-            <form method="POST" action="{{ route('tickets.reply', $issue->code) }}" class="border-t border-gray-100 p-4">
+            <form method="POST" action="{{ route('tickets.reply', $issue->code) }}" class="border-t border-line p-4">
                 @csrf
                 <x-form.textarea name="note" label="Tambah informasi / balas IT" rows="2" :hint="$issue->status === 'resolved' ? 'Bila masalah muncul lagi, kirim pesan — tiket akan dibuka kembali.' : null" />
                 <div class="mt-2 flex justify-end"><button class="btn btn-primary btn-sm" data-loading="Mengirim…">Kirim</button></div>

@@ -18,7 +18,7 @@
             <x-form.select name="device_id" label="Perangkat terkait" :options="$devices" :value="$ip->device_id" :current="$ip->device" placeholder="— Tidak ada —" class="sm:col-span-2" />
             <x-form.input name="description" label="Keterangan" :value="$ip->description" />
         </div>
-        <div class="flex justify-end gap-2 border-t border-gray-100 px-5 py-3">
+        <div class="flex justify-end gap-2 border-t border-line px-5 py-3">
             <a href="{{ route('network.ips.index') }}" class="btn btn-secondary">Batal</a>
             <button class="btn btn-primary">Simpan</button>
         </div>

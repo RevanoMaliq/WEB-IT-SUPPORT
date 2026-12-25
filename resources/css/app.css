@@ -1,4 +1,9 @@
 @import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
 @import 'trix/dist/trix.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -7,70 +12,229 @@
 @source '../js/**/*.js';
 @source '../../app/Support/**/*.php';
 
+/*
+ * Warna dan bentuk aplikasi.
+ * Nilai di @theme adalah mode terang (juga dipakai saat mencetak); mode gelap menimpanya di bawah.
+ * Halaman cukup memakai kelas warna biasa (text-gray-500, bg-royal-50, …), keduanya ikut berubah.
+ */
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --color-navy-50: #f1f4fa;
-    --color-navy-100: #dfe6f3;
-    --color-navy-200: #bccbe6;
-    --color-navy-300: #8ea6d3;
-    --color-navy-400: #5b78b4;
-    --color-navy-500: #3a5592;
-    --color-navy-600: #2a4176;
-    --color-navy-700: #20335f;
-    --color-navy-800: #172648;
-    --color-navy-900: #0f1b35;
-    --color-navy-950: #0a1226;
-    --color-royal-50: #eef2ff;
-    --color-royal-100: #e0e7ff;
-    --color-royal-200: #c3cffd;
-    --color-royal-300: #9fb1fb;
-    --color-royal-400: #7a8ff6;
-    --color-royal-500: #5a6ff0;
-    --color-royal-600: #4553e3;
-    --color-royal-700: #3842c8;
-    --color-royal-800: #2f38a2;
-    --color-royal-900: #2b3580;
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    --radius-lg: 0.375rem;
+    --radius-xl: 0.5rem;
+
+    --color-ground: #f4f6f8;
+    --color-sidebar: #ffffff;
+    --color-panel: #ffffff;
+    --color-raised: #ffffff;
+    --color-line: #dbe1e8;
+    --color-field: #8492a1;
+    --color-on-accent: #ffffff;
+    --color-code: #14181d;
+    --color-code-ink: #e6ebf1;
+
+    --color-gray-50: #f1f4f7;
+    --color-gray-100: #e6ebf0;
+    --color-gray-200: #d5dce4;
+    --color-gray-300: #b3bfcb;
+    --color-gray-400: #657283;
+    --color-gray-500: #566270;
+    --color-gray-600: #4b5866;
+    --color-gray-700: #3b4653;
+    --color-gray-800: #28313b;
+    --color-gray-900: #14181d;
+
+    --color-navy-50: #eef2f6;
+    --color-navy-100: #dfe6ed;
+    --color-navy-200: #c3ced9;
+    --color-navy-300: #8fa0b3;
+    --color-navy-400: #64788d;
+    --color-navy-500: #4b5f74;
+    --color-navy-600: #3b4d60;
+    --color-navy-700: #2c3a49;
+    --color-navy-800: #1d2732;
+    --color-navy-900: #14181d;
+    --color-navy-950: #0c0f13;
+
+    --color-royal-50: #eaf0fb;
+    --color-royal-100: #dbe5f8;
+    --color-royal-200: #bfd0f0;
+    --color-royal-300: #93afe2;
+    --color-royal-400: #5f86cf;
+    --color-royal-500: #3a66bd;
+    --color-royal-600: #2450a8;
+    --color-royal-700: #1c4190;
+    --color-royal-800: #183776;
+    --color-royal-900: #142c5e;
+
+    /* Status: yang normal dibuat tenang, yang bermasalah menonjol */
+    --color-st-ok: #5b7aa3;
+    --color-st-warn: #b98900;
+    --color-st-prog: #2450a8;
+    --color-st-high: #cc6413;
+    --color-st-bad: #c8372a;
+    --color-st-off: #8492a1;
+}
+
+@media screen {
+    [data-theme='dark'] {
+        color-scheme: dark;
+
+        --color-ground: #14181d;
+        --color-sidebar: #101317;
+        --color-panel: #1b2027;
+        --color-raised: #232a33;
+        --color-line: #2c343e;
+        --color-field: #5f6d7d;
+        --color-on-accent: #14181d;
+        --color-code: #0f1216;
+        --color-code-ink: #d8e0e9;
+
+        --color-gray-50: #222932;
+        --color-gray-100: #2a323c;
+        --color-gray-200: #36404c;
+        --color-gray-300: #4c5866;
+        --color-gray-400: #8f9cab;
+        --color-gray-500: #9caab8;
+        --color-gray-600: #b4bfcb;
+        --color-gray-700: #c6d0db;
+        --color-gray-800: #d8e0e9;
+        --color-gray-900: #e6ebf1;
+
+        --color-navy-50: #252d37;
+        --color-navy-100: #2b3442;
+        --color-navy-200: #394554;
+        --color-navy-300: #71808f;
+        --color-navy-400: #8f9cab;
+        --color-navy-500: #a5b2c0;
+        --color-navy-600: #b4bfcb;
+        --color-navy-700: #c8d2dd;
+        --color-navy-800: #e2e8f0;
+        --color-navy-900: #eef2f7;
+        --color-navy-950: #ffffff;
+
+        --color-royal-50: #232d3d;
+        --color-royal-100: #2b384c;
+        --color-royal-200: #3c4e6b;
+        --color-royal-300: #5c77a6;
+        --color-royal-400: #7f9dd6;
+        --color-royal-500: #93b2f2;
+        --color-royal-600: #a9c4ff;
+        --color-royal-700: #bcd1ff;
+        --color-royal-800: #cfdfff;
+        --color-royal-900: #e0eaff;
+
+        --color-red-50: #35211f;
+        --color-red-100: #452825;
+        --color-red-200: #633631;
+        --color-red-400: #ff7a6b;
+        --color-red-500: #ff7a6b;
+        --color-red-600: #ff9b8f;
+        --color-red-700: #ffaea4;
+        --color-red-800: #ffc6be;
+
+        --color-orange-50: #35281c;
+        --color-orange-200: #63472e;
+        --color-orange-500: #ffb27a;
+        --color-orange-700: #ffc79e;
+
+        --color-amber-50: #302c1f;
+        --color-amber-200: #574e31;
+        --color-amber-400: #f1dfa0;
+        --color-amber-600: #f1dfa0;
+        --color-amber-700: #f1dfa0;
+        --color-amber-800: #f5e8bb;
+        --color-amber-900: #f8efcf;
+
+        --color-emerald-50: #1c2d29;
+        --color-emerald-100: #264038;
+        --color-emerald-200: #30544a;
+        --color-emerald-500: #7cc9ab;
+        --color-emerald-600: #8ed3b5;
+        --color-emerald-700: #a3dfc4;
+        --color-emerald-800: #c0ebd7;
+
+        --color-st-ok: #5f7fa8;
+        --color-st-warn: #f1dfa0;
+        --color-st-prog: #a9c4ff;
+        --color-st-high: #ffb27a;
+        --color-st-bad: #ff7a6b;
+        --color-st-off: #71808f;
+    }
 }
 
 [x-cloak] { display: none !important; }
+html:not(.js) [data-step][x-cloak] { display: block !important; }
+html:not(.js) [data-submit][x-cloak] { display: inline-flex !important; }
+[data-theme='dark'] [data-theme-when='light'],
+html:not([data-theme='dark']) [data-theme-when='dark'] { display: none; }
 
 /* Isi grid boleh menyusut; tanpa ini teks/tabel panjang membuat halaman melebar di HP */
 @layer base {
     .grid > * { min-width: 0; }
+    input[type='checkbox'], input[type='radio'] { accent-color: var(--color-royal-600); }
 }
 
 @layer components {
-    .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-400 focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+    .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
     .btn-sm { @apply px-2.5 py-1.5 text-xs; }
-    .btn-primary { @apply bg-royal-600 text-white shadow-sm hover:bg-royal-700; }
-    .btn-navy { @apply bg-navy-800 text-white shadow-sm hover:bg-navy-900; }
-    .btn-secondary { @apply bg-white text-navy-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50; }
-    .btn-ghost { @apply text-navy-600 hover:bg-navy-50; }
-    .btn-danger { @apply bg-white text-red-600 ring-1 ring-inset ring-red-200 hover:bg-red-50; }
-    .btn-success { @apply bg-emerald-600 text-white hover:bg-emerald-700; }
-    .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-gray-200/70; }
-    .card-header { @apply flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 sm:px-5; }
-    .card-title { @apply text-sm font-semibold text-navy-800; }
+    .btn-primary { @apply bg-royal-600 text-on-accent hover:bg-royal-700; }
+    .btn-navy { @apply bg-navy-100 text-navy-900 hover:bg-navy-200; }
+    .btn-secondary { @apply bg-panel text-navy-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50; }
+    .btn-ghost { @apply text-navy-600 hover:bg-gray-100 hover:text-navy-900; }
+    .btn-danger { @apply bg-panel text-red-600 ring-1 ring-inset ring-red-200 hover:bg-red-50; }
+    .btn-success { @apply bg-emerald-600 text-on-accent hover:bg-emerald-700; }
+    .card { @apply rounded-xl bg-panel ring-1 ring-line; }
+    .card-header { @apply flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5; }
+    .card-title { @apply text-sm font-semibold text-navy-900; }
     .card-body { @apply p-4 sm:p-5; }
     .form-label { @apply mb-1 block text-sm font-medium text-gray-700; }
-    .form-input { @apply block w-full rounded-lg border-0 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-royal-500; }
+    .form-input { @apply block w-full rounded-lg border-0 bg-ground px-3 py-2 text-base text-gray-900 ring-1 ring-inset ring-field placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-royal-500 sm:text-sm; }
     .form-input-error { @apply ring-red-400 focus:ring-red-500; }
     .form-hint { @apply mt-1 text-xs text-gray-500; }
     .form-error { @apply mt-1 text-xs text-red-600; }
     .table-wrap { @apply overflow-x-auto; }
-    .table { @apply min-w-full divide-y divide-gray-200 text-sm; }
-    .table thead th { @apply bg-gray-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 whitespace-nowrap; }
-    .table tbody td { @apply px-3 py-2.5 align-top text-gray-700; }
-    .table tbody tr { @apply hover:bg-royal-50/40; }
-    .table tbody { @apply divide-y divide-gray-100 bg-white; }
-    .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
-    .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-navy-100 transition hover:bg-white/10 hover:text-white; }
-    .nav-link.active { @apply bg-royal-600 text-white shadow-sm; }
-    .tab { @apply whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-navy-700; }
-    .tab.active { @apply border-royal-600 text-royal-700; }
-    .dl-row { @apply grid grid-cols-3 gap-2 py-2 text-sm; }
+    .table { @apply min-w-full divide-y divide-line text-sm; }
+    .table thead th { @apply px-3 py-2.5 text-left text-xs font-medium text-gray-500 whitespace-nowrap first:pl-4 last:pr-4 sm:first:pl-5 sm:last:pr-5; }
+    .table tbody td { @apply px-3 py-3 align-top text-gray-700 first:pl-4 last:pr-4 sm:first:pl-5 sm:last:pr-5; }
+    .table td.font-mono { @apply whitespace-nowrap; }
+    .table tbody tr { @apply transition-colors hover:bg-gray-50; }
+    .table tbody { @apply divide-y divide-line; }
+    .badge { @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+    .nav-link { @apply flex items-center gap-2.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-royal-500; }
+    .nav-link.active { @apply bg-navy-100 text-navy-900; }
+    .count { @apply rounded bg-st-bad px-1.5 text-xs font-semibold leading-5 text-on-accent; }
+    .tab { @apply whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-gray-500 transition-colors hover:border-gray-300 hover:text-navy-900; }
+    .tab.active { @apply border-royal-600 text-navy-900; }
+    .side-nav { @apply flex gap-1 overflow-x-auto p-2 lg:block lg:space-y-0.5; }
+    .side-link { @apply flex shrink-0 justify-between gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-50; }
+    .side-link.active { @apply bg-navy-100 font-medium text-navy-900; }
+    .dl-row { @apply grid grid-cols-3 gap-2 py-2.5 text-sm; }
     .dl-row dt { @apply text-gray-500; }
     .dl-row dd { @apply col-span-2 text-gray-900 break-words; }
+    .file-input { @apply block w-full text-sm text-gray-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-navy-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-navy-900 hover:file:bg-navy-200; }
+
+    /* Status = kotak kecil berwarna + teks. Kotak yang sama dipakai di peta perangkat. */
+    .st { @apply inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-gray-700; }
+    .st::before { content: ''; @apply h-2.5 w-2.5 shrink-0 rounded-[2px]; background: var(--st, var(--color-st-off)); }
+    .st-ok { --st: var(--color-st-ok); }
+    .st-warn { --st: var(--color-st-warn); }
+    .st-prog { --st: var(--color-st-prog); }
+    .st-high { --st: var(--color-st-high); }
+    .st-bad { --st: var(--color-st-bad); @apply text-red-600; }
+    .st-off::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-st-off); }
+    .st-off { @apply text-gray-500; }
+
+    /* Peta perangkat di dashboard: satu kotak = satu perangkat */
+    .dev { @apply relative block h-4 w-4 rounded-[3px] transition-[transform,opacity] duration-150 hover:scale-125 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-panel; background: var(--st); }
+    .dev.is-open { @apply ring-2 ring-navy-900 ring-offset-2 ring-offset-panel; }
+    .dev.is-dim { @apply opacity-20; }
+
+    /* Pilihan besar pengganti dropdown di form lapor */
+    .choice { @apply relative flex min-h-12 cursor-pointer items-center gap-3 rounded-lg bg-ground px-3 py-2.5 text-sm font-medium text-gray-700 ring-1 ring-inset ring-gray-300 transition-colors hover:bg-gray-50; }
+    .choice input { @apply absolute inset-0 h-full w-full cursor-pointer opacity-0; }
+    .choice:has(:checked) { @apply bg-royal-50 text-navy-900 ring-2 ring-royal-600; }
+    .choice:has(:focus-visible) { @apply outline-2 outline-offset-2 outline-royal-500; }
 }
 
 /* Konten rich text (KB & dokumen jaringan) */
@@ -83,9 +247,9 @@
 .prose-content ol { @apply mb-3 list-decimal pl-6; }
 .prose-content li { @apply mb-1; }
 .prose-content a { @apply text-royal-600 underline; }
-.prose-content pre { @apply my-3 overflow-x-auto rounded-lg bg-navy-950 p-3 font-mono text-xs text-navy-50; }
+.prose-content pre { @apply my-3 overflow-x-auto rounded-lg bg-code p-3 font-mono text-xs text-code-ink; }
 .prose-content code { @apply rounded bg-gray-100 px-1 font-mono text-xs text-navy-800; }
-.prose-content pre code { @apply bg-transparent p-0 text-navy-50; }
+.prose-content pre code { @apply bg-transparent p-0 text-code-ink; }
 .prose-content blockquote { @apply my-3 border-l-4 border-royal-300 bg-royal-50 px-4 py-2 text-gray-700; }
 .prose-content img { @apply my-2 h-auto max-w-full rounded-lg ring-1 ring-gray-200; }
 .prose-content figure { @apply my-3; }
@@ -94,13 +258,25 @@
 .prose-content th, .prose-content td { @apply border border-gray-200 px-2 py-1; }
 
 /* Editor Trix */
-trix-toolbar .trix-button-group { @apply mb-2 rounded-lg border-gray-300 bg-white; }
+trix-toolbar .trix-button-group { @apply mb-2 overflow-hidden rounded-lg border-gray-300 bg-panel; }
+trix-toolbar .trix-button { @apply border-gray-300 text-gray-700; }
+trix-toolbar .trix-button:not(:first-child) { @apply border-gray-300; }
+trix-toolbar .trix-button.trix-active { @apply bg-navy-200 text-navy-900; }
+trix-toolbar .trix-dialog { @apply rounded-lg border-gray-300 bg-raised text-gray-900; }
+trix-toolbar .trix-input--dialog { @apply border-gray-300 bg-ground text-gray-900; }
+@media screen {
+    [data-theme='dark'] trix-toolbar .trix-button--icon::before { filter: invert(1); }
+}
 trix-toolbar .trix-button--icon-attach { display: inline-block; }
-trix-editor { @apply min-h-[280px] rounded-lg border-0 bg-white px-3 py-2 text-sm shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-royal-500 focus:outline-none; }
+trix-editor { @apply min-h-[280px] rounded-lg border-0 bg-ground px-3 py-2 text-sm ring-1 ring-inset ring-field focus:ring-2 focus:ring-royal-500 focus:outline-none; }
 trix-editor h1 { @apply text-lg font-semibold; }
 trix-editor pre { @apply rounded bg-gray-100 p-2 font-mono text-xs; }
 trix-editor ul { @apply list-disc pl-6; }
 trix-editor ol { @apply list-decimal pl-6; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
 
 @media print {
     .no-print { display: none !important; }

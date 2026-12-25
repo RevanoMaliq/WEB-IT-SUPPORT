@@ -20,7 +20,7 @@
             <x-form.select name="router_device_id" label="Router / perangkat" :options="$devices" :value="$link->router_device_id" :current="$link->router" placeholder="— Tidak ada —" />
             <x-form.textarea name="notes" label="Catatan (konfigurasi ringkas, kontak support ISP, dsb.)" :value="$link->notes" rows="4" class="sm:col-span-2 lg:col-span-3" hint="Jangan menulis password di sini — simpan di Password Vault." />
         </div>
-        <div class="flex justify-end gap-2 border-t border-gray-100 px-5 py-3">
+        <div class="flex justify-end gap-2 border-t border-line px-5 py-3">
             <a href="{{ route('network.links.index') }}" class="btn btn-secondary">Batal</a>
             <button class="btn btn-primary">Simpan</button>
         </div>

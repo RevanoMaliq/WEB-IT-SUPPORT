@@ -5,9 +5,9 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="mb-3 flex gap-1 overflow-x-auto border-b border-gray-200">
+    <div class="mb-3 flex gap-1 overflow-x-auto border-b border-line">
         @foreach (['aktif' => 'Aktif', 'tiket' => 'Tiket Karyawan', 'resolved' => 'Selesai', 'closed' => 'Ditutup', 'semua' => 'Semua'] as $k => $v)
-            <a href="{{ route('issues.index', array_merge(request()->except('page', 'status'), ['status' => $k])) }}" class="tab {{ $status === $k ? 'active' : '' }}">{{ $v }}@if ($k === 'tiket' && $ticketCount)<span class="ml-1 rounded-full bg-red-500 px-1.5 text-[11px] text-white">{{ $ticketCount }}</span>@endif</a>
+            <a href="{{ route('issues.index', array_merge(request()->except('page', 'status'), ['status' => $k])) }}" class="tab {{ $status === $k ? 'active' : '' }}">{{ $v }}@if ($k === 'tiket' && $ticketCount)<span class="count ml-1.5">{{ $ticketCount }}</span>@endif</a>
         @endforeach
     </div>
 
@@ -41,7 +41,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="divide-y divide-gray-100 md:hidden">
+            <div class="divide-y divide-line md:hidden">
                 @foreach ($issues as $i)
                     <a href="{{ route('issues.show', $i) }}" class="block px-4 py-3">
                         <div class="flex items-center justify-between gap-2 text-xs"><span class="font-mono font-semibold text-royal-700">{{ $i->code }}</span><x-badge :value="$i->status" :label="$i->statusLabel()" /></div>
