@@ -47,7 +47,7 @@
                         <img src="{{ route('devices.photo', $device) }}" class="mb-2 h-32 rounded-lg object-cover ring-1 ring-gray-200" alt="">
                         <x-form.checkbox name="remove_photo" label="Hapus foto" class="mb-2" />
                     @endif
-                    <input type="file" name="photo" accept="image/*" data-max-kb="{{ min(5120, upload_limit_kb()) }}" class="block w-full text-sm text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-royal-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-royal-700">
+                    <input type="file" name="photo" accept="image/*" data-max-kb="{{ min(5120, upload_limit_kb()) }}" class="file-input">
                     <p class="form-hint">JPG/PNG maks. {{ human_kb(min(5120, upload_limit_kb())) }} (foto besar otomatis diperkecil).</p>
                     @error('photo')<p class="form-error">{{ $message }}</p>@enderror
                 </div>

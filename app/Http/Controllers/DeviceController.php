@@ -38,6 +38,35 @@ class DeviceController extends Controller implements HasMiddleware
         ]);
     }
 
+    /** Halaman cetak label QR untuk ditempel di PC/monitor/printer. Karyawan scan → form lapor dengan perangkat terisi. */
+    public function labels(Request $request)
+    {
+        $ids = array_filter(array_map('intval', (array) $request->query('ids', [])));
+        $status = $request->query('status', $ids ? null : 'aktif');
+        $query = Device::with(['location', 'category'])
+            ->when($ids, fn ($q) => $q->whereIn('id', $ids))
+            ->when(! $ids, fn ($q) => $q
+                ->search($request->query('q'))
+                ->when($request->query('location'), fn ($q, $l) => $q->where('location_id', $l))
+                ->when($request->query('category'), fn ($q, $c) => $q->where('category_id', $c))
+                ->when($status, fn ($q, $s) => $q->where('status', $s)))
+            ->orderBy('location_id')->orderBy('asset_code');
+        $total = (clone $query)->count();
+        $limit = 300;
+
+        return view('devices.labels', [
+            'devices' => $query->limit($limit)->get(),
+            'total' => $total,
+            'limit' => $limit,
+            'size' => in_array($request->query('ukuran'), ['kecil', 'sedang', 'besar']) ? $request->query('ukuran') : 'sedang',
+            'status' => $status,
+            'ids' => $ids,
+            'locations' => Location::options(),
+            'categories' => DeviceCategory::options(),
+            'baseUrl' => config('smileit.qr_base_url') ?: config('app.url'),
+        ]);
+    }
+
     public function create(Request $request)
     {
         return view('devices.form', ['device' => new Device([

@@ -15,7 +15,7 @@
                     <div class="card-header"><h2 class="card-title flex items-center gap-2"><x-icon :name="$icon" class="h-4 w-4" /> {{ $label }}</h2><span class="text-xs text-gray-500">{{ $items->count() }}</span></div>
                     @forelse ($items as $item)
                         @php [$url, $titleText, $sub] = $fmt($item); @endphp
-                        <a href="{{ $url }}" class="block border-b border-gray-50 px-5 py-2.5 last:border-0 hover:bg-gray-50">
+                        <a href="{{ $url }}" class="block border-b border-line px-5 py-2.5 last:border-0 hover:bg-gray-50">
                             <div class="truncate text-sm font-medium text-navy-900">{{ $titleText }}</div>
                             <div class="truncate text-xs text-gray-500">{{ $sub }}</div>
                         </a>

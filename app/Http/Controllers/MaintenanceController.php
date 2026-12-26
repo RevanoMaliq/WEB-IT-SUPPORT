@@ -100,6 +100,10 @@ class MaintenanceController extends Controller implements HasMiddleware
     /** Tandai selesai cepat dari halaman detail. */
     public function complete(Request $request, Maintenance $maintenance)
     {
+        // Klik dua kali / tab lama: jangan catat riwayat dan jadwal berikutnya dua kali
+        if ($maintenance->status === 'selesai') {
+            return back()->with('warning', 'Maintenance ini sudah ditandai selesai.');
+        }
         $maintenance->update(['status' => 'selesai', 'performed_date' => $maintenance->performed_date ?? today()]);
         $this->afterSave($maintenance, $request);
 

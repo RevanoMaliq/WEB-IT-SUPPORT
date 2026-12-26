@@ -9,9 +9,9 @@
     @else
         <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             @foreach ($links as $l)
-                <a href="{{ route('network.links.show', $l) }}" class="card block p-4 transition hover:ring-royal-300">
+                <a href="{{ route('network.links.show', $l) }}" class="card block p-4 transition hover:ring-royal-400">
                     <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0"><div class="text-xs font-medium uppercase text-royal-600">{{ $l->typeLabel() }}{{ $l->protocol ? ' · '.$l->protocol : '' }}</div><div class="truncate font-semibold text-navy-900">{{ $l->name }}</div></div>
+                        <div class="min-w-0"><div class="text-xs font-medium text-royal-600">{{ $l->typeLabel() }}{{ $l->protocol ? ' · '.$l->protocol : '' }}</div><div class="truncate font-semibold text-navy-900">{{ $l->name }}</div></div>
                         <x-badge :value="$l->status" :label="$l->statusLabel()" />
                     </div>
                     <div class="mt-3 flex items-center gap-2 text-sm">

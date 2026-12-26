@@ -40,6 +40,9 @@ class TrashController extends Controller
     {
         abort_unless(array_key_exists($type, self::TYPES), 404);
         $model = self::TYPES[$type][0]::onlyTrashed()->findOrFail($id);
+        if ($model instanceof Models\IpAddress && Models\IpAddress::where('location_id', $model->location_id)->where('ip_address', $model->ip_address)->exists()) {
+            return back()->with('error', 'IP '.$model->ip_address.' sudah dicatat lagi di lokasi yang sama. Hapus atau ubah data yang aktif dulu.');
+        }
         $model->restore();
         if ($model instanceof Models\User) {
             $model->update(['is_active' => true]);

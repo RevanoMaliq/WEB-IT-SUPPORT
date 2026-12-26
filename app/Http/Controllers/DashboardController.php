@@ -35,13 +35,30 @@ class DashboardController extends Controller
             ->orderByDesc('devices_count')->get()->where('devices_count', '>', 0);
         $issuesPerLocation = Issue::active()->selectRaw('location_id, count(*) as total')->groupBy('location_id')->pluck('total', 'location_id');
 
+        // Masalah aktif dikelompokkan menurut status; yang paling mendesak di atas
+        $issuesByStatus = collect(Issue::ACTIVE_STATUSES)->mapWithKeys(fn ($status) => [$status => [
+            'total' => $byLoc(Issue::where('status', $status))->count(),
+            'items' => $byLoc(Issue::where('status', $status))->with(['location', 'device'])
+                ->orderByRaw("CASE priority WHEN 'kritis' THEN 1 WHEN 'tinggi' THEN 2 WHEN 'sedang' THEN 3 ELSE 4 END")
+                ->latest('reported_at')->limit(5)->get(),
+        ]]);
+
+        // Peta perangkat: satu kotak per perangkat, yang bermasalah lebih dulu
+        $mapDevices = Device::with('category:id,name')
+            ->withCount(['issues as active_issues_count' => fn ($q) => $q->active()])
+            ->orderByRaw("CASE `condition` WHEN 'rusak' THEN 1 WHEN 'dalam_perbaikan' THEN 2 WHEN 'perlu_perhatian' THEN 3 ELSE 4 END")
+            ->orderBy('asset_code')
+            ->get(['id', 'asset_code', 'name', 'category_id', 'location_id', 'room', 'assigned_to', 'condition'])
+            ->groupBy('location_id');
+
         return view('dashboard', [
             'stats' => $stats,
             'conditions' => $conditions,
             'byCategory' => $byCategory,
             'locations' => Location::active()->orderBy('type')->orderBy('name')->get(),
             'issuesPerLocation' => $issuesPerLocation,
-            'activeIssues' => $byLoc(Issue::active())->with(['location', 'device'])->orderByRaw("CASE priority WHEN 'kritis' THEN 1 WHEN 'tinggi' THEN 2 WHEN 'sedang' THEN 3 ELSE 4 END")->latest('reported_at')->limit(6)->get(),
+            'issuesByStatus' => $issuesByStatus,
+            'mapDevices' => $mapDevices,
             'upcomingMaint' => $byLoc(Maintenance::where('status', 'dijadwalkan'))->with(['location', 'device'])->where('scheduled_date', '<=', today()->addDays(30))->orderBy('scheduled_date')->limit(6)->get(),
             'recentActivities' => $byLoc(Activity::query())->with(['user', 'location'])->latest('date')->latest('id')->limit(8)->get(),
             'selectedLocation' => $loc,

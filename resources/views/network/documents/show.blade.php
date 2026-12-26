@@ -20,7 +20,7 @@
         <div class="space-y-6">
             <div class="card">
                 <div class="card-body">
-                    <dl class="divide-y divide-gray-100">
+                    <dl class="divide-y divide-line">
                         <div class="dl-row"><dt>Jenis</dt><dd>{{ $doc->typeLabel() }}</dd></div>
                         <div class="dl-row"><dt>Lokasi</dt><dd>{{ $doc->location?->name ?? 'Umum' }}</dd></div>
                         <div class="dl-row"><dt>Perangkat</dt><dd>@if ($doc->device)<a href="{{ route('devices.show', $doc->device) }}" class="text-royal-600 hover:underline">{{ $doc->device->name }}</a>@else - @endif</dd></div>

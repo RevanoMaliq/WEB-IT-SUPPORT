@@ -134,6 +134,120 @@ Alpine.data('vault', (cfg) => ({
     },
 }));
 
+/* ---------- Mode terang/gelap (pilihan disimpan di browser ini) ---------- */
+document.addEventListener('click', (e) => {
+    if (!e.target.closest?.('[data-theme-toggle]')) return;
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('smileit-tema', root.dataset.theme); } catch { /* mode privat */ }
+});
+
+/* ---------- Kolom cari di atas: langsung ke menu yang cocok, atau cari di semua data ---------- */
+Alpine.data('quickSearch', (items) => ({
+    open: false,
+    term: '',
+    hits: [],
+    active: 0,
+    type(value) {
+        this.term = value.trim();
+        const words = this.term.toLowerCase().split(/\s+/).filter(Boolean);
+        this.hits = words.length ? items.filter((it) => words.every((w) => it.label.toLowerCase().includes(w))).slice(0, 5) : [];
+        // Default tetap "cari di semua data", supaya Enter bekerja seperti biasa
+        this.active = this.hits.length;
+        this.open = this.term.length > 0;
+    },
+    move(step) {
+        if (!this.open) return;
+        const n = this.hits.length + 1;
+        this.active = (this.active + step + n) % n;
+    },
+    go(e) {
+        const hit = this.open && this.hits[this.active];
+        if (!hit) return;
+        e.preventDefault();
+        window.location = hit.url;
+    },
+    shortcut(e) {
+        const typing = e.target.closest?.('input, textarea, select, trix-editor, [contenteditable]');
+        if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+            e.preventDefault();
+            this.$refs.q.focus();
+            this.$refs.q.select();
+        }
+    },
+}));
+
+/* ---------- Peta perangkat di dashboard: klik kotak membuka ringkasan di samping ---------- */
+Alpine.data('deviceMap', (devices) => ({
+    devices,
+    openId: null,
+    highlight: null,
+    opener: null,
+    get current() {
+        return this.devices.find((d) => d.id === this.openId) || null;
+    },
+    get position() {
+        return this.devices.findIndex((d) => d.id === this.openId) + 1;
+    },
+    show(id, e) {
+        // Ctrl/klik tengah tetap membuka halaman perangkat di tab baru
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        this.opener = e.currentTarget;
+        this.openId = id;
+        this.$nextTick(() => this.$refs.close?.focus());
+    },
+    step(n) {
+        const i = this.position - 1;
+        this.openId = this.devices[(i + n + this.devices.length) % this.devices.length].id;
+    },
+    close() {
+        if (this.openId === null) return;
+        this.openId = null;
+        this.opener?.focus();
+    },
+}));
+
+/* ---------- Form lapor karyawan: satu langkah per layar ---------- */
+Alpine.data('lapor', (first = 1, total = 3) => ({
+    step: first,
+    total,
+    fields(step) {
+        return Array.from(this.$root.querySelectorAll(`[data-step="${step}"] :is(input, select, textarea)`));
+    },
+    firstInvalid(step) {
+        return this.fields(step).find((el) => el.willValidate && !el.checkValidity());
+    },
+    goTo(step) {
+        this.step = step;
+        this.$nextTick(() => {
+            this.$root.scrollIntoView({ block: 'start' });
+            this.$refs['judul' + step]?.focus({ preventScroll: true });
+        });
+    },
+    next() {
+        const bad = this.firstInvalid(this.step);
+        if (bad) return bad.reportValidity();
+        this.goTo(Math.min(this.step + 1, this.total));
+    },
+    enter(e) {
+        // Tombol Enter di kolom isian = lanjut, bukan langsung kirim
+        if (e.target.tagName !== 'INPUT' || this.step === this.total) return;
+        e.preventDefault();
+        this.next();
+    },
+    check(e) {
+        for (let s = 1; s <= this.total; s++) {
+            const bad = this.firstInvalid(s);
+            if (!bad) continue;
+            e.preventDefault();
+            this.step = s;
+            this.$nextTick(() => bad.reportValidity());
+            return;
+        }
+    },
+}));
+
 /* ---------- Generator password ---------- */
 window.generatePassword = (len = 16) => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_=+';
@@ -209,6 +323,25 @@ window.addEventListener('pageshow', () => {
             b.disabled = false;
             b.classList.remove('opacity-60', 'cursor-wait');
         });
+    });
+});
+
+document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+
+/* ---------- Ingat nama & no. HP pelapor di browser/HP ini (form tiket) ---------- */
+document.querySelectorAll('form[data-remember]').forEach((form) => {
+    const key = form.dataset.remember;
+    const fields = (form.dataset.rememberFields || '').split(',').filter(Boolean);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch { saved = {}; }
+    fields.forEach((name) => {
+        const el = form.elements.namedItem(name);
+        if (el && !el.value && saved[name]) el.value = saved[name];
+    });
+    form.addEventListener('submit', () => {
+        const data = {};
+        fields.forEach((name) => { const el = form.elements.namedItem(name); if (el && el.value) data[name] = el.value.trim(); });
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* mode privat */ }
     });
 });
 

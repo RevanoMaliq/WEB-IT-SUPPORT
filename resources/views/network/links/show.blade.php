@@ -18,9 +18,9 @@
                         'Endpoint' => $sensitive ? '••••••' : $link->endpoint, 'IP Tunnel' => $sensitive ? '••••••' : $link->tunnel_ip,
                         'Subnet lokal' => $link->local_subnet, 'Subnet tujuan' => $link->remote_subnet,
                     ] as $k => $v)
-                        <div class="dl-row border-b border-gray-100"><dt>{{ $k }}</dt><dd class="font-mono text-xs sm:text-sm">{{ $v ?: '-' }}</dd></div>
+                        <div class="dl-row border-b border-line"><dt>{{ $k }}</dt><dd class="font-mono text-xs sm:text-sm">{{ $v ?: '-' }}</dd></div>
                     @endforeach
-                    <div class="dl-row border-b border-gray-100"><dt>Router</dt><dd>@if ($link->router)<a class="text-royal-600 hover:underline" href="{{ route('devices.show', $link->router) }}">{{ $link->router->asset_code }} — {{ $link->router->name }}</a>@else - @endif</dd></div>
+                    <div class="dl-row border-b border-line"><dt>Router</dt><dd>@if ($link->router)<a class="text-royal-600 hover:underline" href="{{ route('devices.show', $link->router) }}">{{ $link->router->asset_code }} — {{ $link->router->name }}</a>@else - @endif</dd></div>
                 </dl>
                 @if ($link->notes && ! $sensitive)
                     <div class="mt-4"><div class="mb-1 text-sm text-gray-500">Catatan</div><div class="whitespace-pre-line rounded-lg bg-gray-50 p-3 text-sm">{{ $link->notes }}</div></div>

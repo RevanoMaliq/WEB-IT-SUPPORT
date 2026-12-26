@@ -1,30 +1,33 @@
 <x-app-layout :title="$device->asset_code">
     <x-page-header :title="$device->name" :subtitle="$device->asset_code.' · '.$device->category->name.' · '.$device->location->name" :back="route('devices.index')">
         <x-slot:actions>
-            @can('manage')
+            @if (! $device->trashed() && Gate::allows('manage'))
                 <a href="{{ route('issues.create', ['device' => $device->id]) }}" class="btn btn-secondary"><x-icon name="bug" class="h-4 w-4" /> Catat Masalah</a>
                 <a href="{{ route('maintenances.create', ['device' => $device->id]) }}" class="btn btn-secondary"><x-icon name="wrench" class="h-4 w-4" /> Maintenance</a>
                 <a href="{{ route('devices.edit', $device) }}" class="btn btn-primary"><x-icon name="pencil" class="h-4 w-4" /> Edit</a>
                 <x-delete-button :action="route('devices.destroy', $device)" />
-            @endcan
+            @endif
         </x-slot:actions>
     </x-page-header>
+    @if ($device->trashed())
+        <div class="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">Perangkat ini sudah dihapus dan ada di Sampah. Data hanya bisa dilihat; pulihkan dulu untuk mengubahnya.</div>
+    @endif
 
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             <div class="card">
                 <div class="card-header"><h2 class="card-title">Detail Perangkat</h2>
-                    <div class="flex gap-1"><x-badge :value="$device->condition" :label="$device->conditionLabel()" /><x-badge :value="$device->status" :label="$device->statusLabel()" /></div>
+                    <div class="flex flex-wrap justify-end gap-x-4 gap-y-1"><x-badge :value="$device->condition" :label="$device->conditionLabel()" /><x-badge :value="$device->status" :label="$device->statusLabel()" /></div>
                 </div>
                 <div class="card-body grid gap-x-8 sm:grid-cols-2">
-                    <dl class="divide-y divide-gray-100">
+                    <dl class="divide-y divide-line">
                         <div class="dl-row"><dt>Kode aset</dt><dd class="font-mono">{{ $device->asset_code }}</dd></div>
                         <div class="dl-row"><dt>Merk / Model</dt><dd>{{ trim($device->brand.' '.$device->model) ?: '-' }}</dd></div>
                         <div class="dl-row"><dt>Serial number</dt><dd class="font-mono">{{ $device->serial_number ?? '-' }}</dd></div>
                         <div class="dl-row"><dt>Lokasi</dt><dd>{{ $device->location->name }}{{ $device->room ? ' — '.$device->room : '' }}</dd></div>
                         <div class="dl-row"><dt>Pengguna</dt><dd>{{ $device->assigned_to ?? '-' }}{{ $device->department ? ' ('.$device->department.')' : '' }}</dd></div>
                     </dl>
-                    <dl class="divide-y divide-gray-100">
+                    <dl class="divide-y divide-line">
                         <div class="dl-row"><dt>IP address</dt><dd class="font-mono">{{ $device->ip_address ?? '-' }}</dd></div>
                         <div class="dl-row"><dt>MAC address</dt><dd class="font-mono">{{ $device->mac_address ?? '-' }}</dd></div>
                         <div class="dl-row"><dt>Pembelian</dt><dd>{{ tgl($device->purchase_date) }}{{ $device->purchase_price ? ' · '.rupiah($device->purchase_price) : '' }}</dd></div>
@@ -43,7 +46,7 @@
             <div class="card">
                 <div class="card-header"><h2 class="card-title">Riwayat Permasalahan</h2><span class="text-xs text-gray-500">{{ $issues->count() }}</span></div>
                 @forelse ($issues as $i)
-                    <a href="{{ route('issues.show', $i) }}" class="flex items-center gap-3 border-b border-gray-50 px-5 py-2.5 last:border-0 hover:bg-gray-50">
+                    <a href="{{ route('issues.show', $i) }}" class="flex items-center gap-3 border-b border-line px-5 py-2.5 last:border-0 hover:bg-gray-50">
                         <span class="w-24 shrink-0 text-xs text-gray-500">{{ tgl($i->reported_at) }}</span>
                         <span class="min-w-0 flex-1 truncate text-sm">{{ $i->title }}</span>
                         <x-badge :value="$i->status" :label="$i->statusLabel()" />
@@ -56,7 +59,7 @@
             <div class="card">
                 <div class="card-header"><h2 class="card-title">Riwayat Maintenance</h2><span class="text-xs text-gray-500">{{ $maintenances->count() }}</span></div>
                 @forelse ($maintenances as $m)
-                    <a href="{{ route('maintenances.show', $m) }}" class="flex items-center gap-3 border-b border-gray-50 px-5 py-2.5 last:border-0 hover:bg-gray-50">
+                    <a href="{{ route('maintenances.show', $m) }}" class="flex items-center gap-3 border-b border-line px-5 py-2.5 last:border-0 hover:bg-gray-50">
                         <span class="w-24 shrink-0 text-xs text-gray-500">{{ tgl($m->performed_date ?? $m->scheduled_date) }}</span>
                         <span class="min-w-0 flex-1 truncate text-sm">{{ $m->title }}</span>
                         <x-badge :value="$m->status" :label="$m->statusLabel()" />
@@ -73,6 +76,19 @@
         </div>
 
         <div class="space-y-6">
+            @if (! $device->trashed() && Gate::allows('manage'))
+                <div class="card" data-test="qr-card">
+                    <div class="card-header"><h2 class="card-title">QR Lapor Kendala</h2></div>
+                    <div class="card-body flex items-center gap-4">
+                        <div class="h-28 w-28 shrink-0 rounded-lg bg-white p-1 ring-1 ring-gray-200">{!! \App\Services\QrCode::svg($device->reportUrl(), 200) !!}</div>
+                        <div class="min-w-0 space-y-2 text-sm">
+                            <p class="text-gray-600">Tempel di perangkat. Karyawan scan dengan HP → form lapor terbuka dengan perangkat ini sudah terisi.</p>
+                            <a href="{{ route('devices.labels', ['ids' => [$device->id]]) }}" target="_blank" class="btn btn-secondary btn-sm"><x-icon name="qr" class="h-4 w-4" /> Cetak Label</a>
+                            <a href="{{ $device->reportUrl() }}" target="_blank" class="block truncate font-mono text-xs text-royal-600 hover:underline">{{ $device->reportUrl() }}</a>
+                        </div>
+                    </div>
+                </div>
+            @endif
             <div class="card overflow-hidden">
                 @if ($device->photo_path)
                     <a href="{{ route('devices.photo', $device) }}" target="_blank"><img src="{{ route('devices.photo', $device) }}" alt="Foto {{ $device->name }}" class="h-56 w-full object-cover"></a>
@@ -84,7 +100,7 @@
             @if ($device->ipAddresses->isNotEmpty())
                 <div class="card">
                     <div class="card-header"><h2 class="card-title">IP Terdaftar</h2></div>
-                    <ul class="divide-y divide-gray-50 text-sm">
+                    <ul class="divide-y divide-line text-sm">
                         @foreach ($device->ipAddresses as $ip)
                             <li class="px-5 py-2"><span class="font-mono">{{ $ip->ip_address }}</span> <span class="text-xs text-gray-500">{{ $ip->typeLabel() }} {{ $ip->vlan ? '· VLAN '.$ip->vlan : '' }}</span></li>
                         @endforeach
@@ -95,7 +111,7 @@
             <div class="card" id="riwayat">
                 <div class="card-header"><h2 class="card-title">Riwayat Perangkat</h2></div>
                 @can('manage')
-                    <form method="POST" action="{{ route('devices.history.store', $device) }}" class="space-y-2 border-b border-gray-100 p-4" x-data="{ open: false }">
+                    <form method="POST" action="{{ route('devices.history.store', $device) }}" class="space-y-2 border-b border-line p-4" x-data="{ open: false }">
                         @csrf
                         <button type="button" class="btn btn-secondary btn-sm w-full" @click="open = !open" x-show="!open"><x-icon name="plus" class="h-4 w-4" /> Tambah riwayat</button>
                         <div x-show="open" x-cloak class="space-y-2">

@@ -4,7 +4,7 @@
             @can('manage')<a href="{{ route('maintenances.create') }}" class="btn btn-primary"><x-icon name="plus" class="h-4 w-4" /> Jadwalkan Maintenance</a>@endcan
         </x-slot:actions>
     </x-page-header>
-    <div class="mb-3 flex gap-1 overflow-x-auto border-b border-gray-200">
+    <div class="mb-3 flex gap-1 overflow-x-auto border-b border-line">
         @foreach (['' => 'Semua', 'dijadwalkan' => 'Dijadwalkan', 'terlambat' => 'Terlambat', 'selesai' => 'Selesai', 'ditunda' => 'Ditunda'] as $k => $v)
             <a href="{{ route('maintenances.index', array_merge(request()->except('page', 'status'), $k ? ['status' => $k] : [])) }}" class="tab {{ (string) request('status') === $k ? 'active' : '' }}">{{ $v }}</a>
         @endforeach
@@ -23,8 +23,8 @@
                     <thead><tr><th>Jadwal</th><th>Kegiatan</th><th class="hidden md:table-cell">Lokasi / Perangkat</th><th class="hidden lg:table-cell">Checklist</th><th class="hidden lg:table-cell">Biaya</th><th>Status</th><th class="hidden md:table-cell">Berikutnya</th></tr></thead>
                     <tbody>
                     @foreach ($items as $m)
-                        <tr class="cursor-pointer" onclick="window.location='{{ route('maintenances.show', $m) }}'">
-                            <td class="whitespace-nowrap text-xs {{ $m->isOverdue() ? 'font-semibold text-red-600' : '' }}">{{ tgl($m->scheduled_date) }}@if ($m->performed_date)<div class="text-gray-500">Dilaksanakan {{ tgl($m->performed_date) }}</div>@endif</td>
+                        <tr class="relative cursor-pointer">
+                            <td class="whitespace-nowrap text-xs {{ $m->isOverdue() ? 'font-semibold text-red-600' : '' }}"><a href="{{ route('maintenances.show', $m) }}" class="block rounded after:absolute after:inset-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500">{{ tgl($m->scheduled_date) }}@if ($m->performed_date)<div class="text-gray-500">Dilaksanakan {{ tgl($m->performed_date) }}</div>@endif</a></td>
                             <td><div class="font-medium text-navy-900">{{ $m->title }}</div><div class="text-xs text-gray-500">{{ $m->typeLabel() }}{{ $m->technician ? ' · '.$m->technician->name : '' }}</div></td>
                             <td class="hidden md:table-cell">{{ $m->location->name }}<div class="text-xs text-gray-500">{{ $m->device?->name }}</div></td>
                             <td class="hidden lg:table-cell text-xs">{{ $m->checklistProgress() }}</td>

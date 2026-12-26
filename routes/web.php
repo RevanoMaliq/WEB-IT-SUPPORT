@@ -33,6 +33,7 @@ Route::middleware('guest')->group(function () {
 Route::prefix('lapor')->name('tickets.')->group(function () {
     Route::get('/', [TicketController::class, 'create'])->name('create');
     Route::post('/', [TicketController::class, 'store'])->middleware('throttle:tickets')->name('store');
+    Route::get('/p/{token}', [TicketController::class, 'device'])->where('token', '[a-z0-9]{6,20}')->name('device');
     Route::post('/cek', [TicketController::class, 'lookup'])->middleware('throttle:ticket-lookup')->name('lookup');
     Route::get('/{code}', [TicketController::class, 'show'])->where('code', 'ISS-[0-9]{4}-[0-9]{4,}')->name('show');
     Route::post('/{code}/balas', [TicketController::class, 'reply'])->where('code', 'ISS-[0-9]{4}-[0-9]{4,}')->middleware('throttle:tickets')->name('reply');
@@ -49,14 +50,15 @@ Route::middleware(['auth', 'account'])->group(function () {
     Route::put('/profil/password', [ProfileController::class, 'password'])->name('profile.password');
 
     // Inventaris
-    Route::get('/inventaris/{device}/foto', [DeviceController::class, 'photo'])->name('devices.photo');
+    Route::get('/inventaris/label-qr', [DeviceController::class, 'labels'])->name('devices.labels');
+    Route::get('/inventaris/{device}/foto', [DeviceController::class, 'photo'])->withTrashed()->name('devices.photo');
     Route::post('/inventaris/{device}/riwayat', [DeviceController::class, 'storeHistory'])->name('devices.history.store');
     Route::delete('/inventaris/{device}/riwayat/{history}', [DeviceController::class, 'destroyHistory'])->name('devices.history.destroy');
-    Route::resource('inventaris', DeviceController::class)->parameters(['inventaris' => 'device'])->names('devices');
+    Route::resource('inventaris', DeviceController::class)->parameters(['inventaris' => 'device'])->names('devices')->withTrashed(['show']);
 
     // Permasalahan & solusi
     Route::post('/permasalahan/{issue}/update', [IssueController::class, 'storeUpdate'])->name('issues.updates.store');
-    Route::resource('permasalahan', IssueController::class)->parameters(['permasalahan' => 'issue'])->names('issues');
+    Route::resource('permasalahan', IssueController::class)->parameters(['permasalahan' => 'issue'])->names('issues')->withTrashed(['show']);
 
     // Dokumentasi jaringan
     Route::prefix('jaringan')->name('network.')->group(function () {

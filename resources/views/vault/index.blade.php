@@ -30,23 +30,23 @@
             @if ($entries->isEmpty())
                 <x-empty message="Belum ada kredensial tersimpan." icon="key" />
             @else
-                <div class="divide-y divide-gray-100">
+                <div class="divide-y divide-line">
                     @foreach ($entries as $e)
                         <div class="grid gap-3 px-4 py-3 sm:px-5 lg:grid-cols-12 lg:items-center">
                             <div class="min-w-0 lg:col-span-4">
                                 <div class="flex items-center gap-2">
                                     <span class="font-medium text-navy-900">{{ $e->name }}</span>
-                                    @if ($e->access_level === 'admin')<span class="badge bg-navy-800 text-white" title="Hanya Administrator IT">Admin</span>@endif
+                                    @if ($e->access_level === 'admin')<span class="badge bg-royal-100 text-royal-800" title="Hanya Administrator IT">Admin</span>@endif
                                 </div>
                                 <div class="text-xs text-gray-500">{{ $e->categoryLabel() }} · {{ $e->location?->name ?? 'Umum' }}{{ $e->pic ? ' · PIC: '.$e->pic : '' }}</div>
                                 @if ($e->access_url)<div class="truncate font-mono text-xs text-royal-700">{{ $e->access_url }}</div>@endif
                             </div>
                             <div class="lg:col-span-3">
-                                <div class="text-[11px] uppercase tracking-wide text-gray-400">Username</div>
+                                <div class="text-xs text-gray-400">Username</div>
                                 <div class="truncate font-mono text-sm">{{ $e->username ?? '-' }}</div>
                             </div>
                             <div class="lg:col-span-3">
-                                <div class="text-[11px] uppercase tracking-wide text-gray-400">Password</div>
+                                <div class="text-xs text-gray-400">Password</div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="min-w-0 flex-1 truncate font-mono text-sm" x-text="revealed['{{ $e->id }}:secret'] ?? '••••••••••••'"></span>
                                     <button type="button" class="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-royal-600" @click="toggle({{ $e->id }}, '{{ route('vault.reveal', $e) }}')" :title="revealed['{{ $e->id }}:secret'] !== undefined ? 'Sembunyikan' : 'Lihat'">
@@ -55,7 +55,7 @@
                                     </button>
                                     <button type="button" class="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-royal-600" @click="copy({{ $e->id }}, '{{ route('vault.reveal', $e) }}')" title="Salin"><x-icon name="copy" class="h-4 w-4" /></button>
                                 </div>
-                                <div class="text-[11px] text-gray-400">Diganti {{ $e->password_changed_at ? $e->password_changed_at->diffForHumans() : '-' }}</div>
+                                <div class="text-xs text-gray-400">Diganti {{ $e->password_changed_at ? $e->password_changed_at->diffForHumans() : '-' }}</div>
                             </div>
                             <div class="flex items-center gap-2 lg:col-span-2 lg:justify-end">
                                 @if ($e->getRawOriginal('secret_notes'))
@@ -76,7 +76,7 @@
         </div>
 
         {{-- Modal autentikasi ulang --}}
-        <div x-show="showUnlock" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/60 p-4" @keydown.escape.window="showUnlock = false">
+        <div x-show="showUnlock" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4" @keydown.escape.window="showUnlock = false">
             <form class="card w-full max-w-sm p-6" @submit.prevent="unlock()" @click.outside="showUnlock = false">
                 <div class="mb-4 flex items-center gap-3">
                     <div class="rounded-lg bg-royal-50 p-2 text-royal-600"><x-icon name="lock" class="h-6 w-6" /></div>

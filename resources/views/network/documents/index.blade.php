@@ -13,8 +13,8 @@
                     <thead><tr><th>Judul</th><th>Jenis</th><th class="hidden md:table-cell">Lokasi / Perangkat</th><th class="hidden sm:table-cell">Versi / Tanggal</th><th class="hidden md:table-cell">File</th></tr></thead>
                     <tbody>
                     @foreach ($docs as $d)
-                        <tr class="cursor-pointer" onclick="window.location='{{ route('network.documents.show', $d) }}'">
-                            <td class="font-medium text-navy-900">{{ $d->title }}</td>
+                        <tr class="relative cursor-pointer">
+                            <td class="font-medium text-navy-900"><a href="{{ route('network.documents.show', $d) }}" class="block rounded after:absolute after:inset-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500">{{ $d->title }}</a></td>
                             <td><x-badge :value="$d->type" :label="$d->typeLabel()" /></td>
                             <td class="hidden md:table-cell">{{ $d->location?->name ?? '-' }}<div class="text-xs text-gray-500">{{ $d->device?->name }}</div></td>
                             <td class="hidden sm:table-cell text-xs">{{ $d->version ?? '-' }}<div class="text-gray-500">{{ tgl($d->document_date) }}</div></td>

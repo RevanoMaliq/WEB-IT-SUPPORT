@@ -1,13 +1,16 @@
 <x-app-layout :title="$issue->code">
     <x-page-header :title="$issue->title" :subtitle="$issue->code.' · '.tgl($issue->reported_at).' · '.$issue->location->name" :back="route('issues.index')">
         <x-slot:actions>
-            @can('manage')
+            @if (! $issue->trashed() && Gate::allows('manage'))
                 <a href="{{ route('activities.create', ['issue' => $issue->id]) }}" class="btn btn-secondary"><x-icon name="clipboard" class="h-4 w-4" /> Catat Aktivitas</a>
                 <a href="{{ route('issues.edit', $issue) }}" class="btn btn-primary"><x-icon name="pencil" class="h-4 w-4" /> Edit</a>
                 <x-delete-button :action="route('issues.destroy', $issue)" />
-            @endcan
+            @endif
         </x-slot:actions>
     </x-page-header>
+    @if ($issue->trashed())
+        <div class="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">Permasalahan ini sudah dihapus dan ada di Sampah. Data hanya bisa dilihat; pulihkan dulu untuk mengubahnya.</div>
+    @endif
 
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
@@ -15,7 +18,7 @@
                 <div class="card-body space-y-5">
                     @foreach (['problem' => 'Permasalahan / Gejala', 'cause' => 'Penyebab', 'troubleshooting' => 'Tindakan Troubleshooting', 'solution' => 'Solusi'] as $field => $label)
                         <div>
-                            <h3 class="mb-1 text-xs font-semibold uppercase tracking-wide {{ $field === 'solution' ? 'text-emerald-700' : 'text-gray-500' }}">{{ $label }}</h3>
+                            <h3 class="mb-1 text-xs font-semibold {{ $field === 'solution' ? 'text-emerald-700' : 'text-gray-500' }}">{{ $label }}</h3>
                             @if ($issue->$field)
                                 <div class="whitespace-pre-line text-sm text-gray-800 {{ $field === 'solution' ? 'rounded-lg bg-emerald-50 p-3 ring-1 ring-emerald-100' : '' }}">{{ $issue->$field }}</div>
                             @else
@@ -34,7 +37,7 @@
             <div class="card" id="timeline">
                 <div class="card-header"><h2 class="card-title">Riwayat Penanganan</h2></div>
                 @can('manage')
-                    <form method="POST" action="{{ route('issues.updates.store', $issue) }}" class="grid gap-2 border-b border-gray-100 p-4 sm:grid-cols-4">
+                    <form method="POST" action="{{ route('issues.updates.store', $issue) }}" class="grid gap-2 border-b border-line p-4 sm:grid-cols-4">
                         @csrf
                         <textarea name="note" rows="2" class="form-input sm:col-span-3" placeholder="Tambah catatan progres, cth. sudah ganti kabel, menunggu sparepart…" required></textarea>
                         <div class="flex flex-col gap-2">
@@ -46,7 +49,7 @@
                         </div>
                     </form>
                 @endcan
-                <ol class="space-y-4 p-5">
+                @if ($issue->updates->isNotEmpty())<ol class="space-y-4 p-5">
                     @foreach ($issue->updates as $u)
                         <li class="relative border-l-2 border-gray-200 pl-4">
                             <span class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-navy-400"></span>
@@ -57,22 +60,29 @@
                             </div>
                             <div class="whitespace-pre-line text-sm text-gray-800">{{ $u->note }}</div>
                             @if ($issue->isTicket())
-                                <div class="mt-0.5 text-[11px] {{ $u->from_reporter ? 'text-royal-600' : ($u->is_public ? 'text-emerald-600' : 'text-gray-400') }}">{{ $u->from_reporter ? 'Dari pelapor' : ($u->is_public ? 'Terlihat oleh pelapor' : 'Catatan internal') }}</div>
+                                <div class="mt-0.5 text-xs {{ $u->from_reporter ? 'text-royal-600' : ($u->is_public ? 'text-emerald-600' : 'text-gray-400') }}">{{ $u->from_reporter ? 'Dari pelapor' : ($u->is_public ? 'Terlihat oleh pelapor' : 'Catatan internal') }}</div>
                             @endif
                         </li>
                     @endforeach
-                </ol>
+                </ol>@endif
             </div>
         </div>
 
         <div class="space-y-6">
             @if ($issue->isTicket())
-                <div class="card border-l-4 border-royal-500">
+                <div class="card">
                     <div class="card-header"><h2 class="card-title">Tiket dari Karyawan</h2></div>
-                    <dl class="card-body divide-y divide-gray-100 py-2">
+                    <dl class="card-body divide-y divide-line py-2">
                         <div class="dl-row"><dt>Pelapor</dt><dd>{{ $issue->reporter }}</dd></div>
                         <div class="dl-row"><dt>Divisi</dt><dd>{{ $issue->reporter_department ?? '-' }}</dd></div>
-                        <div class="dl-row"><dt>Kontak</dt><dd>{{ $issue->reporter_contact ?? '-' }}</dd></div>
+                        <div class="dl-row"><dt>Kontak</dt><dd>
+                            @if ($issue->reporter_contact)
+                                <a href="tel:{{ $issue->reporter_contact }}" class="text-royal-600 hover:underline">{{ $issue->reporter_contact }}</a>
+                                @if ($wa = wa_link($issue->reporter_contact))
+                                    · <a href="{{ $wa }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:underline">WhatsApp ↗</a>
+                                @endif
+                            @else - @endif
+                        </dd></div>
                         <div class="dl-row"><dt>Halaman pelapor</dt><dd><a href="{{ route('tickets.show', $issue->code) }}" target="_blank" class="text-royal-600 hover:underline">Lihat ↗</a></dd></div>
                     </dl>
                     <p class="px-5 pb-4 text-xs text-gray-500">Catatan penanganan yang dicentang "Tampilkan ke pelapor" dan solusi akhir dapat dilihat pelapor.</p>
@@ -80,7 +90,7 @@
             @endif
             <div class="card">
                 <div class="card-body">
-                    <dl class="divide-y divide-gray-100">
+                    <dl class="divide-y divide-line">
                         <div class="dl-row"><dt>Status</dt><dd><x-badge :value="$issue->status" :label="$issue->statusLabel()" /></dd></div>
                         <div class="dl-row"><dt>Prioritas</dt><dd><x-badge :value="$issue->priority" :label="$issue->priorityLabel()" /></dd></div>
                         <div class="dl-row"><dt>Kategori</dt><dd>{{ $issue->categoryLabel() }}</dd></div>
@@ -95,7 +105,7 @@
             <div class="card">
                 <div class="card-header"><h2 class="card-title">Solusi Kasus Serupa</h2></div>
                 @forelse ($similar as $s)
-                    <a href="{{ route('issues.show', $s) }}" class="block border-b border-gray-50 px-5 py-2.5 last:border-0 hover:bg-gray-50">
+                    <a href="{{ route('issues.show', $s) }}" class="block border-b border-line px-5 py-2.5 last:border-0 hover:bg-gray-50">
                         <div class="truncate text-sm font-medium text-navy-900">{{ $s->title }}</div>
                         <div class="line-clamp-2 text-xs text-gray-500">{{ $s->solution }}</div>
                     </a>

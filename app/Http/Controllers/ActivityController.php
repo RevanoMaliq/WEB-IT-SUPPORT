@@ -21,8 +21,8 @@ class ActivityController extends Controller implements HasMiddleware
 
     public function index(Request $request)
     {
-        $from = $request->query('from', today()->startOfMonth()->toDateString());
-        $to = $request->query('to', today()->toDateString());
+        $from = $this->dateFilter($request, 'from') ?? today()->startOfMonth()->toDateString();
+        $to = $this->dateFilter($request, 'to') ?? today()->toDateString();
         $activities = Activity::with(['user', 'location', 'issue'])
             ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('title', 'like', "%$t%")->orWhere('description', 'like', "%$t%")->orWhere('follow_up', 'like', "%$t%")))
             ->when($this->locationFilter($request), fn ($q, $l) => $q->where('location_id', $l))

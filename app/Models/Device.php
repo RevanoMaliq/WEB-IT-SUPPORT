@@ -21,6 +21,35 @@ class Device extends Model
 
     protected $casts = ['purchase_date' => 'date', 'warranty_until' => 'date', 'purchase_price' => 'decimal:2'];
 
+    protected static function booted(): void
+    {
+        static::creating(function (Device $device) {
+            $device->qr_token ??= static::newQrToken();
+        });
+    }
+
+    /** Token acak 10 karakter (huruf kecil & angka tanpa yang mirip: 0/o, 1/l/i). */
+    public static function newQrToken(): string
+    {
+        $alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+        do {
+            $token = '';
+            for ($i = 0; $i < 10; $i++) {
+                $token .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+            }
+        } while (static::withTrashed()->where('qr_token', $token)->exists());
+
+        return $token;
+    }
+
+    /** Alamat yang dibuka saat QR label perangkat di-scan. Memakai QR_BASE_URL / APP_URL (bukan alamat browser admin). */
+    public function reportUrl(): string
+    {
+        $base = config('smileit.qr_base_url') ?: config('app.url');
+
+        return rtrim($base, '/').'/lapor/p/'.$this->qr_token;
+    }
+
     public function category()
     {
         return $this->belongsTo(DeviceCategory::class, 'category_id')->withTrashed();

@@ -25,6 +25,10 @@ return [
     'admin_email' => env('ADMIN_EMAIL', 'admin@smileit.local'),
     'admin_password' => env('ADMIN_PASSWORD'),
 
+    // Alamat server yang ditanam di QR code label perangkat. Harus bisa dibuka dari HP karyawan,
+    // mis. https://smileit.my.id atau http://192.168.10.5 (jangan localhost / .test). Kosong = memakai APP_URL.
+    'qr_base_url' => env('QR_BASE_URL'),
+
     // Lokasi folder backup & program mysqldump (Laragon: C:\laragon\bin\mysql\mysql-8.x\bin\mysqldump.exe)
     'backup_path' => env('BACKUP_PATH', storage_path('backups')),
     'mysqldump' => env('MYSQLDUMP_PATH', 'mysqldump'),

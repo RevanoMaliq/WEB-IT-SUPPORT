@@ -60,6 +60,10 @@ class CheckCommand extends Command
 
         $this->check('APP_DEBUG mati di produksi', ! config('app.debug') || app()->environment('local'), 'Set APP_DEBUG=false di .env (mode debug membocorkan detail error)', 'warn');
         $this->check('APP_ENV=production', app()->environment('production'), 'Set APP_ENV=production', 'warn');
+        $qrBase = config('smileit.qr_base_url') ?: config('app.url');
+        $qrHost = (string) parse_url((string) $qrBase, PHP_URL_HOST);
+        $this->check("Alamat QR label bisa dibuka dari HP ($qrBase)", $qrHost !== '' && ! in_array($qrHost, ['localhost', '127.0.0.1', '::1']) && ! str_ends_with($qrHost, '.test') && ! str_ends_with($qrHost, '.local'),
+            'Isi APP_URL atau QR_BASE_URL dengan alamat IP server, mis. http://192.168.10.5 (localhost/.test tidak bisa dibuka dari HP)', 'warn');
         $this->check('Pembatasan IP (ALLOWED_IPS) diisi', ! empty(config('smileit.allowed_ips')), 'Isi ALLOWED_IPS dengan subnet LAN & VPN, atau batasi lewat firewall', 'warn');
 
         foreach ([storage_path('app/private'), storage_path('framework/sessions'), storage_path('framework/views'), storage_path('logs'), base_path('bootstrap/cache')] as $dir) {

@@ -16,8 +16,8 @@ class AuditLogController extends Controller
             ->when($request->query('user'), fn ($q, $u) => $q->where('user_id', $u))
             ->when($request->query('event'), fn ($q, $e) => $q->where('event', $e))
             ->when($request->query('module'), fn ($q, $m) => $q->where('auditable_type', $m))
-            ->when($request->query('from'), fn ($q, $d) => $q->whereDate('created_at', '>=', $d))
-            ->when($request->query('to'), fn ($q, $d) => $q->whereDate('created_at', '<=', $d))
+            ->when($this->dateFilter($request, 'from'), fn ($q, $d) => $q->whereDate('created_at', '>=', $d))
+            ->when($this->dateFilter($request, 'to'), fn ($q, $d) => $q->whereDate('created_at', '<=', $d))
             ->latest('created_at')->latest('id')->paginate(50)->withQueryString();
 
         return view('settings.audit.index', ['logs' => $logs, 'users' => User::withTrashed()->orderBy('name')->pluck('name', 'id')]);

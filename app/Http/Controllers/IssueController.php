@@ -31,8 +31,8 @@ class IssueController extends Controller implements HasMiddleware
             ->when($request->query('priority'), fn ($q, $p) => $q->where('priority', $p))
             ->when($request->query('category'), fn ($q, $c) => $q->where('category', $c))
             ->when($request->query('device'), fn ($q, $d) => $q->where('device_id', $d))
-            ->when($request->query('from'), fn ($q, $d) => $q->whereDate('reported_at', '>=', $d))
-            ->when($request->query('to'), fn ($q, $d) => $q->whereDate('reported_at', '<=', $d))
+            ->when($this->dateFilter($request, 'from'), fn ($q, $d) => $q->whereDate('reported_at', '>=', $d))
+            ->when($this->dateFilter($request, 'to'), fn ($q, $d) => $q->whereDate('reported_at', '<=', $d))
             ->latest('reported_at')->latest('id')
             ->paginate($this->perPage($request))->withQueryString();
 
